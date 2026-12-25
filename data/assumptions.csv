@@ -1,0 +1,3 @@
+name,value,note
+avg_order_value_rs,2000,Assumption: a typical supplement order (about one whey tub). Not a HealthKart figure.
+contacts_per_issue,3,Assumption: reviewers describe raising the same issue several times before it closes.

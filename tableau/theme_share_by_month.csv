@@ -1,0 +1,426 @@
+app,month,theme,label,sort,neg_reviews,theme_reviews,share_pct,change_pp,share_3m_pct
+healthkart,2025-02-01,delivery,Delivery late or failed,1,2,1,50.0,,50.0
+healthkart,2025-02-01,refund,Refund or return,2,2,0,0.0,,0.0
+healthkart,2025-02-01,support,Support unreachable,3,2,0,0.0,,0.0
+healthkart,2025-02-01,authenticity,"Fake, expired or wrong product",4,2,0,0.0,,0.0
+healthkart,2025-02-01,app,"App, payment or checkout",5,2,0,0.0,,0.0
+healthkart,2025-03-01,delivery,Delivery late or failed,1,9,6,66.7,16.7,63.6
+healthkart,2025-03-01,refund,Refund or return,2,9,3,33.3,33.3,27.3
+healthkart,2025-03-01,support,Support unreachable,3,9,5,55.6,55.6,45.5
+healthkart,2025-03-01,authenticity,"Fake, expired or wrong product",4,9,1,11.1,11.1,9.1
+healthkart,2025-03-01,app,"App, payment or checkout",5,9,0,0.0,0.0,0.0
+healthkart,2025-04-01,delivery,Delivery late or failed,1,19,8,42.1,-24.6,50.0
+healthkart,2025-04-01,refund,Refund or return,2,19,2,10.5,-22.8,16.7
+healthkart,2025-04-01,support,Support unreachable,3,19,8,42.1,-13.5,43.3
+healthkart,2025-04-01,authenticity,"Fake, expired or wrong product",4,19,4,21.1,9.9,16.7
+healthkart,2025-04-01,app,"App, payment or checkout",5,19,3,15.8,15.8,10.0
+healthkart,2025-05-01,delivery,Delivery late or failed,1,14,6,42.9,0.8,47.6
+healthkart,2025-05-01,refund,Refund or return,2,14,3,21.4,10.9,19.0
+healthkart,2025-05-01,support,Support unreachable,3,14,6,42.9,0.8,45.2
+healthkart,2025-05-01,authenticity,"Fake, expired or wrong product",4,14,4,28.6,7.5,21.4
+healthkart,2025-05-01,app,"App, payment or checkout",5,14,1,7.1,-8.6,9.5
+healthkart,2025-06-01,delivery,Delivery late or failed,1,23,8,34.8,-8.1,39.3
+healthkart,2025-06-01,refund,Refund or return,2,23,5,21.7,0.3,17.9
+healthkart,2025-06-01,support,Support unreachable,3,23,13,56.5,13.7,48.2
+healthkart,2025-06-01,authenticity,"Fake, expired or wrong product",4,23,6,26.1,-2.5,25.0
+healthkart,2025-06-01,app,"App, payment or checkout",5,23,5,21.7,14.6,16.1
+healthkart,2025-07-01,delivery,Delivery late or failed,1,17,7,41.2,6.4,38.9
+healthkart,2025-07-01,refund,Refund or return,2,17,6,35.3,13.6,25.9
+healthkart,2025-07-01,support,Support unreachable,3,17,11,64.7,8.2,55.6
+healthkart,2025-07-01,authenticity,"Fake, expired or wrong product",4,17,6,35.3,9.2,29.6
+healthkart,2025-07-01,app,"App, payment or checkout",5,17,1,5.9,-15.9,13.0
+healthkart,2025-08-01,delivery,Delivery late or failed,1,9,7,77.8,36.6,44.9
+healthkart,2025-08-01,refund,Refund or return,2,9,4,44.4,9.2,30.6
+healthkart,2025-08-01,support,Support unreachable,3,9,6,66.7,2.0,61.2
+healthkart,2025-08-01,authenticity,"Fake, expired or wrong product",4,9,3,33.3,-2.0,30.6
+healthkart,2025-08-01,app,"App, payment or checkout",5,9,1,11.1,5.2,14.3
+healthkart,2025-09-01,delivery,Delivery late or failed,1,8,2,25.0,-52.8,47.1
+healthkart,2025-09-01,refund,Refund or return,2,8,0,0.0,-44.4,29.4
+healthkart,2025-09-01,support,Support unreachable,3,8,1,12.5,-54.2,52.9
+healthkart,2025-09-01,authenticity,"Fake, expired or wrong product",4,8,0,0.0,-33.3,26.5
+healthkart,2025-09-01,app,"App, payment or checkout",5,8,4,50.0,38.9,17.6
+healthkart,2025-10-01,delivery,Delivery late or failed,1,6,3,50.0,25.0,52.2
+healthkart,2025-10-01,refund,Refund or return,2,6,1,16.7,16.7,21.7
+healthkart,2025-10-01,support,Support unreachable,3,6,2,33.3,20.8,39.1
+healthkart,2025-10-01,authenticity,"Fake, expired or wrong product",4,6,2,33.3,33.3,21.7
+healthkart,2025-10-01,app,"App, payment or checkout",5,6,1,16.7,-33.3,26.1
+healthkart,2025-11-01,delivery,Delivery late or failed,1,5,2,40.0,-10.0,36.8
+healthkart,2025-11-01,refund,Refund or return,2,5,0,0.0,-16.7,5.3
+healthkart,2025-11-01,support,Support unreachable,3,5,4,80.0,46.7,36.8
+healthkart,2025-11-01,authenticity,"Fake, expired or wrong product",4,5,1,20.0,-13.3,15.8
+healthkart,2025-11-01,app,"App, payment or checkout",5,5,1,20.0,3.3,31.6
+healthkart,2025-12-01,delivery,Delivery late or failed,1,10,5,50.0,10.0,47.6
+healthkart,2025-12-01,refund,Refund or return,2,10,1,10.0,10.0,9.5
+healthkart,2025-12-01,support,Support unreachable,3,10,4,40.0,-40.0,47.6
+healthkart,2025-12-01,authenticity,"Fake, expired or wrong product",4,10,3,30.0,10.0,28.6
+healthkart,2025-12-01,app,"App, payment or checkout",5,10,2,20.0,0.0,19.0
+healthkart,2026-01-01,delivery,Delivery late or failed,1,2,2,100.0,50.0,52.9
+healthkart,2026-01-01,refund,Refund or return,2,2,0,0.0,-10.0,5.9
+healthkart,2026-01-01,support,Support unreachable,3,2,1,50.0,10.0,52.9
+healthkart,2026-01-01,authenticity,"Fake, expired or wrong product",4,2,2,100.0,70.0,35.3
+healthkart,2026-01-01,app,"App, payment or checkout",5,2,0,0.0,-20.0,17.6
+healthkart,2026-02-01,delivery,Delivery late or failed,1,3,2,66.7,-33.3,60.0
+healthkart,2026-02-01,refund,Refund or return,2,3,3,100.0,100.0,26.7
+healthkart,2026-02-01,support,Support unreachable,3,3,1,33.3,-16.7,40.0
+healthkart,2026-02-01,authenticity,"Fake, expired or wrong product",4,3,1,33.3,-66.7,40.0
+healthkart,2026-02-01,app,"App, payment or checkout",5,3,0,0.0,0.0,13.3
+healthkart,2026-03-01,delivery,Delivery late or failed,1,10,5,50.0,-16.7,60.0
+healthkart,2026-03-01,refund,Refund or return,2,10,3,30.0,-70.0,40.0
+healthkart,2026-03-01,support,Support unreachable,3,10,4,40.0,6.7,40.0
+healthkart,2026-03-01,authenticity,"Fake, expired or wrong product",4,10,5,50.0,16.7,53.3
+healthkart,2026-03-01,app,"App, payment or checkout",5,10,0,0.0,0.0,0.0
+healthkart,2026-04-01,delivery,Delivery late or failed,1,5,3,60.0,10.0,55.6
+healthkart,2026-04-01,refund,Refund or return,2,5,2,40.0,10.0,44.4
+healthkart,2026-04-01,support,Support unreachable,3,5,2,40.0,0.0,38.9
+healthkart,2026-04-01,authenticity,"Fake, expired or wrong product",4,5,1,20.0,-30.0,38.9
+healthkart,2026-04-01,app,"App, payment or checkout",5,5,0,0.0,0.0,0.0
+healthkart,2026-05-01,delivery,Delivery late or failed,1,8,4,50.0,-10.0,52.2
+healthkart,2026-05-01,refund,Refund or return,2,8,2,25.0,-15.0,30.4
+healthkart,2026-05-01,support,Support unreachable,3,8,3,37.5,-2.5,39.1
+healthkart,2026-05-01,authenticity,"Fake, expired or wrong product",4,8,2,25.0,5.0,34.8
+healthkart,2026-05-01,app,"App, payment or checkout",5,8,0,0.0,0.0,0.0
+healthkart,2026-06-01,delivery,Delivery late or failed,1,6,2,33.3,-16.7,47.4
+healthkart,2026-06-01,refund,Refund or return,2,6,2,33.3,8.3,31.6
+healthkart,2026-06-01,support,Support unreachable,3,6,2,33.3,-4.2,36.8
+healthkart,2026-06-01,authenticity,"Fake, expired or wrong product",4,6,2,33.3,8.3,26.3
+healthkart,2026-06-01,app,"App, payment or checkout",5,6,3,50.0,50.0,15.8
+healthkart,2026-07-01,delivery,Delivery late or failed,1,7,7,100.0,66.7,61.9
+healthkart,2026-07-01,refund,Refund or return,2,7,1,14.3,-19.0,23.8
+healthkart,2026-07-01,support,Support unreachable,3,7,5,71.4,38.1,47.6
+healthkart,2026-07-01,authenticity,"Fake, expired or wrong product",4,7,4,57.1,23.8,38.1
+healthkart,2026-07-01,app,"App, payment or checkout",5,7,0,0.0,-50.0,14.3
+healthkart,2026-08-01,delivery,Delivery late or failed,1,6,3,50.0,-50.0,63.2
+healthkart,2026-08-01,refund,Refund or return,2,6,2,33.3,19.0,26.3
+healthkart,2026-08-01,support,Support unreachable,3,6,4,66.7,-4.8,57.9
+healthkart,2026-08-01,authenticity,"Fake, expired or wrong product",4,6,2,33.3,-23.8,42.1
+healthkart,2026-08-01,app,"App, payment or checkout",5,6,0,0.0,0.0,15.8
+healthkart,2026-09-01,delivery,Delivery late or failed,1,7,6,85.7,35.7,80.0
+healthkart,2026-09-01,refund,Refund or return,2,7,1,14.3,-19.0,20.0
+healthkart,2026-09-01,support,Support unreachable,3,7,4,57.1,-9.5,65.0
+healthkart,2026-09-01,authenticity,"Fake, expired or wrong product",4,7,1,14.3,-19.0,35.0
+healthkart,2026-09-01,app,"App, payment or checkout",5,7,1,14.3,14.3,5.0
+healthkart,2026-10-01,delivery,Delivery late or failed,1,4,3,75.0,-10.7,70.6
+healthkart,2026-10-01,refund,Refund or return,2,4,0,0.0,-14.3,17.6
+healthkart,2026-10-01,support,Support unreachable,3,4,1,25.0,-32.1,52.9
+healthkart,2026-10-01,authenticity,"Fake, expired or wrong product",4,4,1,25.0,10.7,23.5
+healthkart,2026-10-01,app,"App, payment or checkout",5,4,0,0.0,-14.3,5.9
+healthkart,2026-11-01,delivery,Delivery late or failed,1,5,1,20.0,-55.0,62.5
+healthkart,2026-11-01,refund,Refund or return,2,5,0,0.0,0.0,6.3
+healthkart,2026-11-01,support,Support unreachable,3,5,0,0.0,-25.0,31.3
+healthkart,2026-11-01,authenticity,"Fake, expired or wrong product",4,5,0,0.0,-25.0,12.5
+healthkart,2026-11-01,app,"App, payment or checkout",5,5,0,0.0,0.0,6.3
+healthkart,2026-12-01,delivery,Delivery late or failed,1,3,2,66.7,46.7,50.0
+healthkart,2026-12-01,refund,Refund or return,2,3,0,0.0,0.0,0.0
+healthkart,2026-12-01,support,Support unreachable,3,3,2,66.7,66.7,25.0
+healthkart,2026-12-01,authenticity,"Fake, expired or wrong product",4,3,0,0.0,0.0,8.3
+healthkart,2026-12-01,app,"App, payment or checkout",5,3,2,66.7,66.7,16.7
+muscleblaze,2025-03-01,delivery,Delivery late or failed,1,6,4,66.7,,66.7
+muscleblaze,2025-03-01,refund,Refund or return,2,6,0,0.0,,0.0
+muscleblaze,2025-03-01,support,Support unreachable,3,6,3,50.0,,50.0
+muscleblaze,2025-03-01,authenticity,"Fake, expired or wrong product",4,6,1,16.7,,16.7
+muscleblaze,2025-03-01,app,"App, payment or checkout",5,6,0,0.0,,0.0
+muscleblaze,2025-04-01,delivery,Delivery late or failed,1,5,2,40.0,-26.7,54.5
+muscleblaze,2025-04-01,refund,Refund or return,2,5,0,0.0,0.0,0.0
+muscleblaze,2025-04-01,support,Support unreachable,3,5,3,60.0,10.0,54.5
+muscleblaze,2025-04-01,authenticity,"Fake, expired or wrong product",4,5,3,60.0,43.3,36.4
+muscleblaze,2025-04-01,app,"App, payment or checkout",5,5,0,0.0,0.0,0.0
+muscleblaze,2025-05-01,delivery,Delivery late or failed,1,7,4,57.1,17.1,55.6
+muscleblaze,2025-05-01,refund,Refund or return,2,7,2,28.6,28.6,11.1
+muscleblaze,2025-05-01,support,Support unreachable,3,7,4,57.1,-2.9,55.6
+muscleblaze,2025-05-01,authenticity,"Fake, expired or wrong product",4,7,0,0.0,-60.0,22.2
+muscleblaze,2025-05-01,app,"App, payment or checkout",5,7,0,0.0,0.0,0.0
+muscleblaze,2025-06-01,delivery,Delivery late or failed,1,7,3,42.9,-14.3,47.4
+muscleblaze,2025-06-01,refund,Refund or return,2,7,0,0.0,-28.6,10.5
+muscleblaze,2025-06-01,support,Support unreachable,3,7,3,42.9,-14.3,52.6
+muscleblaze,2025-06-01,authenticity,"Fake, expired or wrong product",4,7,1,14.3,14.3,21.1
+muscleblaze,2025-06-01,app,"App, payment or checkout",5,7,1,14.3,14.3,5.3
+muscleblaze,2025-07-01,delivery,Delivery late or failed,1,6,3,50.0,7.1,50.0
+muscleblaze,2025-07-01,refund,Refund or return,2,6,0,0.0,0.0,10.0
+muscleblaze,2025-07-01,support,Support unreachable,3,6,2,33.3,-9.5,45.0
+muscleblaze,2025-07-01,authenticity,"Fake, expired or wrong product",4,6,1,16.7,2.4,10.0
+muscleblaze,2025-07-01,app,"App, payment or checkout",5,6,0,0.0,-14.3,5.0
+muscleblaze,2025-08-01,delivery,Delivery late or failed,1,7,4,57.1,7.1,50.0
+muscleblaze,2025-08-01,refund,Refund or return,2,7,2,28.6,28.6,10.0
+muscleblaze,2025-08-01,support,Support unreachable,3,7,4,57.1,23.8,45.0
+muscleblaze,2025-08-01,authenticity,"Fake, expired or wrong product",4,7,1,14.3,-2.4,15.0
+muscleblaze,2025-08-01,app,"App, payment or checkout",5,7,0,0.0,0.0,5.0
+muscleblaze,2025-09-01,delivery,Delivery late or failed,1,10,8,80.0,22.9,65.2
+muscleblaze,2025-09-01,refund,Refund or return,2,10,3,30.0,1.4,21.7
+muscleblaze,2025-09-01,support,Support unreachable,3,10,7,70.0,12.9,56.5
+muscleblaze,2025-09-01,authenticity,"Fake, expired or wrong product",4,10,4,40.0,25.7,26.1
+muscleblaze,2025-09-01,app,"App, payment or checkout",5,10,0,0.0,0.0,0.0
+muscleblaze,2025-10-01,delivery,Delivery late or failed,1,1,1,100.0,20.0,72.2
+muscleblaze,2025-10-01,refund,Refund or return,2,1,0,0.0,-30.0,27.8
+muscleblaze,2025-10-01,support,Support unreachable,3,1,0,0.0,-70.0,61.1
+muscleblaze,2025-10-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,-40.0,27.8
+muscleblaze,2025-10-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+muscleblaze,2025-11-01,delivery,Delivery late or failed,1,4,4,100.0,0.0,86.7
+muscleblaze,2025-11-01,refund,Refund or return,2,4,0,0.0,0.0,20.0
+muscleblaze,2025-11-01,support,Support unreachable,3,4,2,50.0,50.0,60.0
+muscleblaze,2025-11-01,authenticity,"Fake, expired or wrong product",4,4,0,0.0,0.0,26.7
+muscleblaze,2025-11-01,app,"App, payment or checkout",5,4,0,0.0,0.0,0.0
+muscleblaze,2025-12-01,delivery,Delivery late or failed,1,3,1,33.3,-66.7,75.0
+muscleblaze,2025-12-01,refund,Refund or return,2,3,1,33.3,33.3,12.5
+muscleblaze,2025-12-01,support,Support unreachable,3,3,1,33.3,-16.7,37.5
+muscleblaze,2025-12-01,authenticity,"Fake, expired or wrong product",4,3,0,0.0,0.0,0.0
+muscleblaze,2025-12-01,app,"App, payment or checkout",5,3,0,0.0,0.0,0.0
+muscleblaze,2026-01-01,delivery,Delivery late or failed,1,5,2,40.0,6.7,58.3
+muscleblaze,2026-01-01,refund,Refund or return,2,5,2,40.0,6.7,25.0
+muscleblaze,2026-01-01,support,Support unreachable,3,5,1,20.0,-13.3,33.3
+muscleblaze,2026-01-01,authenticity,"Fake, expired or wrong product",4,5,3,60.0,60.0,25.0
+muscleblaze,2026-01-01,app,"App, payment or checkout",5,5,1,20.0,20.0,8.3
+muscleblaze,2026-02-01,delivery,Delivery late or failed,1,5,1,20.0,-20.0,30.8
+muscleblaze,2026-02-01,refund,Refund or return,2,5,0,0.0,-40.0,23.1
+muscleblaze,2026-02-01,support,Support unreachable,3,5,1,20.0,0.0,23.1
+muscleblaze,2026-02-01,authenticity,"Fake, expired or wrong product",4,5,3,60.0,0.0,46.2
+muscleblaze,2026-02-01,app,"App, payment or checkout",5,5,1,20.0,0.0,15.4
+muscleblaze,2026-03-01,delivery,Delivery late or failed,1,2,1,50.0,30.0,33.3
+muscleblaze,2026-03-01,refund,Refund or return,2,2,0,0.0,0.0,16.7
+muscleblaze,2026-03-01,support,Support unreachable,3,2,1,50.0,30.0,25.0
+muscleblaze,2026-03-01,authenticity,"Fake, expired or wrong product",4,2,0,0.0,-60.0,50.0
+muscleblaze,2026-03-01,app,"App, payment or checkout",5,2,0,0.0,-20.0,16.7
+muscleblaze,2026-04-01,delivery,Delivery late or failed,1,6,5,83.3,33.3,53.8
+muscleblaze,2026-04-01,refund,Refund or return,2,6,0,0.0,0.0,0.0
+muscleblaze,2026-04-01,support,Support unreachable,3,6,5,83.3,33.3,53.8
+muscleblaze,2026-04-01,authenticity,"Fake, expired or wrong product",4,6,2,33.3,33.3,38.5
+muscleblaze,2026-04-01,app,"App, payment or checkout",5,6,0,0.0,0.0,7.7
+muscleblaze,2026-05-01,delivery,Delivery late or failed,1,5,2,40.0,-43.3,61.5
+muscleblaze,2026-05-01,refund,Refund or return,2,5,0,0.0,0.0,0.0
+muscleblaze,2026-05-01,support,Support unreachable,3,5,2,40.0,-43.3,61.5
+muscleblaze,2026-05-01,authenticity,"Fake, expired or wrong product",4,5,1,20.0,-13.3,23.1
+muscleblaze,2026-05-01,app,"App, payment or checkout",5,5,0,0.0,0.0,0.0
+muscleblaze,2026-06-01,delivery,Delivery late or failed,1,5,3,60.0,20.0,62.5
+muscleblaze,2026-06-01,refund,Refund or return,2,5,1,20.0,20.0,6.3
+muscleblaze,2026-06-01,support,Support unreachable,3,5,5,100.0,60.0,75.0
+muscleblaze,2026-06-01,authenticity,"Fake, expired or wrong product",4,5,2,40.0,20.0,31.3
+muscleblaze,2026-06-01,app,"App, payment or checkout",5,5,0,0.0,0.0,0.0
+muscleblaze,2026-07-01,delivery,Delivery late or failed,1,4,3,75.0,15.0,57.1
+muscleblaze,2026-07-01,refund,Refund or return,2,4,0,0.0,-20.0,7.1
+muscleblaze,2026-07-01,support,Support unreachable,3,4,4,100.0,0.0,78.6
+muscleblaze,2026-07-01,authenticity,"Fake, expired or wrong product",4,4,0,0.0,-40.0,21.4
+muscleblaze,2026-07-01,app,"App, payment or checkout",5,4,1,25.0,25.0,7.1
+muscleblaze,2026-08-01,delivery,Delivery late or failed,1,10,4,40.0,-35.0,52.6
+muscleblaze,2026-08-01,refund,Refund or return,2,10,2,20.0,20.0,15.8
+muscleblaze,2026-08-01,support,Support unreachable,3,10,7,70.0,-30.0,84.2
+muscleblaze,2026-08-01,authenticity,"Fake, expired or wrong product",4,10,2,20.0,20.0,21.1
+muscleblaze,2026-08-01,app,"App, payment or checkout",5,10,0,0.0,-25.0,5.3
+muscleblaze,2026-09-01,delivery,Delivery late or failed,1,4,3,75.0,35.0,55.6
+muscleblaze,2026-09-01,refund,Refund or return,2,4,2,50.0,30.0,22.2
+muscleblaze,2026-09-01,support,Support unreachable,3,4,3,75.0,5.0,77.8
+muscleblaze,2026-09-01,authenticity,"Fake, expired or wrong product",4,4,2,50.0,30.0,22.2
+muscleblaze,2026-09-01,app,"App, payment or checkout",5,4,0,0.0,0.0,5.6
+muscleblaze,2026-10-01,delivery,Delivery late or failed,1,1,0,0.0,-75.0,46.7
+muscleblaze,2026-10-01,refund,Refund or return,2,1,1,100.0,50.0,33.3
+muscleblaze,2026-10-01,support,Support unreachable,3,1,1,100.0,25.0,73.3
+muscleblaze,2026-10-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,-50.0,26.7
+muscleblaze,2026-10-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+muscleblaze,2026-11-01,delivery,Delivery late or failed,1,5,1,20.0,20.0,40.0
+muscleblaze,2026-11-01,refund,Refund or return,2,5,1,20.0,-80.0,40.0
+muscleblaze,2026-11-01,support,Support unreachable,3,5,3,60.0,-40.0,70.0
+muscleblaze,2026-11-01,authenticity,"Fake, expired or wrong product",4,5,2,40.0,40.0,40.0
+muscleblaze,2026-11-01,app,"App, payment or checkout",5,5,0,0.0,0.0,0.0
+muscleblaze,2026-12-01,delivery,Delivery late or failed,1,6,3,50.0,30.0,33.3
+muscleblaze,2026-12-01,refund,Refund or return,2,6,1,16.7,-3.3,25.0
+muscleblaze,2026-12-01,support,Support unreachable,3,6,3,50.0,-10.0,58.3
+muscleblaze,2026-12-01,authenticity,"Fake, expired or wrong product",4,6,1,16.7,-23.3,25.0
+muscleblaze,2026-12-01,app,"App, payment or checkout",5,6,1,16.7,16.7,8.3
+nutrabay,2022-03-01,delivery,Delivery late or failed,1,1,0,0.0,,0.0
+nutrabay,2022-03-01,refund,Refund or return,2,1,0,0.0,,0.0
+nutrabay,2022-03-01,support,Support unreachable,3,1,1,100.0,,100.0
+nutrabay,2022-03-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,,0.0
+nutrabay,2022-03-01,app,"App, payment or checkout",5,1,0,0.0,,0.0
+nutrabay,2022-06-01,delivery,Delivery late or failed,1,1,0,0.0,0.0,0.0
+nutrabay,2022-06-01,refund,Refund or return,2,1,0,0.0,0.0,0.0
+nutrabay,2022-06-01,support,Support unreachable,3,1,0,0.0,-100.0,0.0
+nutrabay,2022-06-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,0.0,0.0
+nutrabay,2022-06-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2022-07-01,delivery,Delivery late or failed,1,3,1,33.3,33.3,25.0
+nutrabay,2022-07-01,refund,Refund or return,2,3,0,0.0,0.0,0.0
+nutrabay,2022-07-01,support,Support unreachable,3,3,2,66.7,66.7,50.0
+nutrabay,2022-07-01,authenticity,"Fake, expired or wrong product",4,3,1,33.3,33.3,25.0
+nutrabay,2022-07-01,app,"App, payment or checkout",5,3,0,0.0,0.0,0.0
+nutrabay,2022-08-01,delivery,Delivery late or failed,1,1,0,0.0,-33.3,20.0
+nutrabay,2022-08-01,refund,Refund or return,2,1,1,100.0,100.0,20.0
+nutrabay,2022-08-01,support,Support unreachable,3,1,1,100.0,33.3,60.0
+nutrabay,2022-08-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,-33.3,20.0
+nutrabay,2022-08-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2023-03-01,delivery,Delivery late or failed,1,2,2,100.0,100.0,100.0
+nutrabay,2023-03-01,refund,Refund or return,2,2,1,50.0,-50.0,50.0
+nutrabay,2023-03-01,support,Support unreachable,3,2,2,100.0,0.0,100.0
+nutrabay,2023-03-01,authenticity,"Fake, expired or wrong product",4,2,0,0.0,0.0,0.0
+nutrabay,2023-03-01,app,"App, payment or checkout",5,2,1,50.0,50.0,50.0
+nutrabay,2023-04-01,delivery,Delivery late or failed,1,3,1,33.3,-66.7,60.0
+nutrabay,2023-04-01,refund,Refund or return,2,3,0,0.0,-50.0,20.0
+nutrabay,2023-04-01,support,Support unreachable,3,3,1,33.3,-66.7,60.0
+nutrabay,2023-04-01,authenticity,"Fake, expired or wrong product",4,3,2,66.7,66.7,40.0
+nutrabay,2023-04-01,app,"App, payment or checkout",5,3,0,0.0,-50.0,20.0
+nutrabay,2023-05-01,delivery,Delivery late or failed,1,1,1,100.0,66.7,66.7
+nutrabay,2023-05-01,refund,Refund or return,2,1,0,0.0,0.0,16.7
+nutrabay,2023-05-01,support,Support unreachable,3,1,0,0.0,-33.3,50.0
+nutrabay,2023-05-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,-66.7,33.3
+nutrabay,2023-05-01,app,"App, payment or checkout",5,1,0,0.0,0.0,16.7
+nutrabay,2023-06-01,delivery,Delivery late or failed,1,1,0,0.0,-100.0,40.0
+nutrabay,2023-06-01,refund,Refund or return,2,1,0,0.0,0.0,0.0
+nutrabay,2023-06-01,support,Support unreachable,3,1,1,100.0,100.0,40.0
+nutrabay,2023-06-01,authenticity,"Fake, expired or wrong product",4,1,1,100.0,100.0,60.0
+nutrabay,2023-06-01,app,"App, payment or checkout",5,1,1,100.0,100.0,20.0
+nutrabay,2023-07-01,delivery,Delivery late or failed,1,1,0,0.0,0.0,33.3
+nutrabay,2023-07-01,refund,Refund or return,2,1,0,0.0,0.0,0.0
+nutrabay,2023-07-01,support,Support unreachable,3,1,0,0.0,-100.0,33.3
+nutrabay,2023-07-01,authenticity,"Fake, expired or wrong product",4,1,1,100.0,0.0,66.7
+nutrabay,2023-07-01,app,"App, payment or checkout",5,1,0,0.0,-100.0,33.3
+nutrabay,2023-08-01,delivery,Delivery late or failed,1,1,1,100.0,100.0,33.3
+nutrabay,2023-08-01,refund,Refund or return,2,1,1,100.0,100.0,33.3
+nutrabay,2023-08-01,support,Support unreachable,3,1,1,100.0,100.0,66.7
+nutrabay,2023-08-01,authenticity,"Fake, expired or wrong product",4,1,1,100.0,0.0,100.0
+nutrabay,2023-08-01,app,"App, payment or checkout",5,1,0,0.0,0.0,33.3
+nutrabay,2023-09-01,delivery,Delivery late or failed,1,2,0,0.0,-100.0,25.0
+nutrabay,2023-09-01,refund,Refund or return,2,2,0,0.0,-100.0,25.0
+nutrabay,2023-09-01,support,Support unreachable,3,2,2,100.0,0.0,75.0
+nutrabay,2023-09-01,authenticity,"Fake, expired or wrong product",4,2,2,100.0,0.0,100.0
+nutrabay,2023-09-01,app,"App, payment or checkout",5,2,0,0.0,0.0,0.0
+nutrabay,2023-11-01,delivery,Delivery late or failed,1,1,1,100.0,100.0,33.3
+nutrabay,2023-11-01,refund,Refund or return,2,1,0,0.0,0.0,0.0
+nutrabay,2023-11-01,support,Support unreachable,3,1,0,0.0,-100.0,66.7
+nutrabay,2023-11-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,-100.0,66.7
+nutrabay,2023-11-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2023-12-01,delivery,Delivery late or failed,1,1,1,100.0,0.0,100.0
+nutrabay,2023-12-01,refund,Refund or return,2,1,0,0.0,0.0,0.0
+nutrabay,2023-12-01,support,Support unreachable,3,1,0,0.0,0.0,0.0
+nutrabay,2023-12-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,0.0,0.0
+nutrabay,2023-12-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2024-01-01,delivery,Delivery late or failed,1,2,1,50.0,-50.0,75.0
+nutrabay,2024-01-01,refund,Refund or return,2,2,0,0.0,0.0,0.0
+nutrabay,2024-01-01,support,Support unreachable,3,2,1,50.0,50.0,25.0
+nutrabay,2024-01-01,authenticity,"Fake, expired or wrong product",4,2,0,0.0,0.0,0.0
+nutrabay,2024-01-01,app,"App, payment or checkout",5,2,0,0.0,0.0,0.0
+nutrabay,2024-03-01,delivery,Delivery late or failed,1,2,0,0.0,-50.0,25.0
+nutrabay,2024-03-01,refund,Refund or return,2,2,0,0.0,0.0,0.0
+nutrabay,2024-03-01,support,Support unreachable,3,2,1,50.0,0.0,50.0
+nutrabay,2024-03-01,authenticity,"Fake, expired or wrong product",4,2,1,50.0,50.0,25.0
+nutrabay,2024-03-01,app,"App, payment or checkout",5,2,0,0.0,0.0,0.0
+nutrabay,2024-05-01,delivery,Delivery late or failed,1,2,1,50.0,50.0,25.0
+nutrabay,2024-05-01,refund,Refund or return,2,2,0,0.0,0.0,0.0
+nutrabay,2024-05-01,support,Support unreachable,3,2,1,50.0,0.0,50.0
+nutrabay,2024-05-01,authenticity,"Fake, expired or wrong product",4,2,1,50.0,0.0,50.0
+nutrabay,2024-05-01,app,"App, payment or checkout",5,2,0,0.0,0.0,0.0
+nutrabay,2024-07-01,delivery,Delivery late or failed,1,2,1,50.0,0.0,50.0
+nutrabay,2024-07-01,refund,Refund or return,2,2,0,0.0,0.0,0.0
+nutrabay,2024-07-01,support,Support unreachable,3,2,0,0.0,-50.0,25.0
+nutrabay,2024-07-01,authenticity,"Fake, expired or wrong product",4,2,0,0.0,-50.0,25.0
+nutrabay,2024-07-01,app,"App, payment or checkout",5,2,0,0.0,0.0,0.0
+nutrabay,2024-08-01,delivery,Delivery late or failed,1,3,1,33.3,-16.7,40.0
+nutrabay,2024-08-01,refund,Refund or return,2,3,0,0.0,0.0,0.0
+nutrabay,2024-08-01,support,Support unreachable,3,3,1,33.3,33.3,20.0
+nutrabay,2024-08-01,authenticity,"Fake, expired or wrong product",4,3,1,33.3,33.3,20.0
+nutrabay,2024-08-01,app,"App, payment or checkout",5,3,0,0.0,0.0,0.0
+nutrabay,2024-09-01,delivery,Delivery late or failed,1,2,1,50.0,16.7,42.9
+nutrabay,2024-09-01,refund,Refund or return,2,2,0,0.0,0.0,0.0
+nutrabay,2024-09-01,support,Support unreachable,3,2,0,0.0,-33.3,14.3
+nutrabay,2024-09-01,authenticity,"Fake, expired or wrong product",4,2,0,0.0,-33.3,14.3
+nutrabay,2024-09-01,app,"App, payment or checkout",5,2,0,0.0,0.0,0.0
+nutrabay,2024-10-01,delivery,Delivery late or failed,1,1,1,100.0,50.0,50.0
+nutrabay,2024-10-01,refund,Refund or return,2,1,1,100.0,100.0,16.7
+nutrabay,2024-10-01,support,Support unreachable,3,1,0,0.0,0.0,16.7
+nutrabay,2024-10-01,authenticity,"Fake, expired or wrong product",4,1,1,100.0,100.0,33.3
+nutrabay,2024-10-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2024-11-01,delivery,Delivery late or failed,1,2,1,50.0,-50.0,60.0
+nutrabay,2024-11-01,refund,Refund or return,2,2,1,50.0,-50.0,40.0
+nutrabay,2024-11-01,support,Support unreachable,3,2,0,0.0,0.0,0.0
+nutrabay,2024-11-01,authenticity,"Fake, expired or wrong product",4,2,1,50.0,-50.0,40.0
+nutrabay,2024-11-01,app,"App, payment or checkout",5,2,0,0.0,0.0,0.0
+nutrabay,2025-03-01,delivery,Delivery late or failed,1,1,1,100.0,50.0,100.0
+nutrabay,2025-03-01,refund,Refund or return,2,1,0,0.0,-50.0,0.0
+nutrabay,2025-03-01,support,Support unreachable,3,1,0,0.0,0.0,0.0
+nutrabay,2025-03-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,-50.0,0.0
+nutrabay,2025-03-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2025-04-01,delivery,Delivery late or failed,1,1,1,100.0,0.0,100.0
+nutrabay,2025-04-01,refund,Refund or return,2,1,0,0.0,0.0,0.0
+nutrabay,2025-04-01,support,Support unreachable,3,1,1,100.0,100.0,50.0
+nutrabay,2025-04-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,0.0,0.0
+nutrabay,2025-04-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2025-05-01,delivery,Delivery late or failed,1,3,2,66.7,-33.3,80.0
+nutrabay,2025-05-01,refund,Refund or return,2,3,0,0.0,0.0,0.0
+nutrabay,2025-05-01,support,Support unreachable,3,3,1,33.3,-66.7,40.0
+nutrabay,2025-05-01,authenticity,"Fake, expired or wrong product",4,3,2,66.7,66.7,40.0
+nutrabay,2025-05-01,app,"App, payment or checkout",5,3,0,0.0,0.0,0.0
+nutrabay,2025-06-01,delivery,Delivery late or failed,1,3,2,66.7,0.0,71.4
+nutrabay,2025-06-01,refund,Refund or return,2,3,1,33.3,33.3,14.3
+nutrabay,2025-06-01,support,Support unreachable,3,3,3,100.0,66.7,71.4
+nutrabay,2025-06-01,authenticity,"Fake, expired or wrong product",4,3,1,33.3,-33.3,42.9
+nutrabay,2025-06-01,app,"App, payment or checkout",5,3,0,0.0,0.0,0.0
+nutrabay,2025-07-01,delivery,Delivery late or failed,1,5,0,0.0,-66.7,36.4
+nutrabay,2025-07-01,refund,Refund or return,2,5,0,0.0,-33.3,9.1
+nutrabay,2025-07-01,support,Support unreachable,3,5,1,20.0,-80.0,45.5
+nutrabay,2025-07-01,authenticity,"Fake, expired or wrong product",4,5,1,20.0,-13.3,36.4
+nutrabay,2025-07-01,app,"App, payment or checkout",5,5,3,60.0,60.0,27.3
+nutrabay,2025-08-01,delivery,Delivery late or failed,1,4,3,75.0,75.0,41.7
+nutrabay,2025-08-01,refund,Refund or return,2,4,0,0.0,0.0,8.3
+nutrabay,2025-08-01,support,Support unreachable,3,4,0,0.0,-20.0,33.3
+nutrabay,2025-08-01,authenticity,"Fake, expired or wrong product",4,4,0,0.0,-20.0,16.7
+nutrabay,2025-08-01,app,"App, payment or checkout",5,4,1,25.0,-35.0,33.3
+nutrabay,2025-09-01,delivery,Delivery late or failed,1,4,2,50.0,-25.0,38.5
+nutrabay,2025-09-01,refund,Refund or return,2,4,0,0.0,0.0,0.0
+nutrabay,2025-09-01,support,Support unreachable,3,4,1,25.0,25.0,15.4
+nutrabay,2025-09-01,authenticity,"Fake, expired or wrong product",4,4,2,50.0,50.0,23.1
+nutrabay,2025-09-01,app,"App, payment or checkout",5,4,1,25.0,0.0,38.5
+nutrabay,2025-10-01,delivery,Delivery late or failed,1,4,2,50.0,0.0,58.3
+nutrabay,2025-10-01,refund,Refund or return,2,4,1,25.0,25.0,8.3
+nutrabay,2025-10-01,support,Support unreachable,3,4,2,50.0,25.0,25.0
+nutrabay,2025-10-01,authenticity,"Fake, expired or wrong product",4,4,1,25.0,-25.0,25.0
+nutrabay,2025-10-01,app,"App, payment or checkout",5,4,0,0.0,-25.0,16.7
+nutrabay,2025-11-01,delivery,Delivery late or failed,1,1,1,100.0,50.0,55.6
+nutrabay,2025-11-01,refund,Refund or return,2,1,0,0.0,-25.0,11.1
+nutrabay,2025-11-01,support,Support unreachable,3,1,1,100.0,50.0,44.4
+nutrabay,2025-11-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,-25.0,33.3
+nutrabay,2025-11-01,app,"App, payment or checkout",5,1,0,0.0,0.0,11.1
+nutrabay,2026-03-01,delivery,Delivery late or failed,1,1,1,100.0,0.0,100.0
+nutrabay,2026-03-01,refund,Refund or return,2,1,0,0.0,0.0,0.0
+nutrabay,2026-03-01,support,Support unreachable,3,1,1,100.0,0.0,100.0
+nutrabay,2026-03-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,0.0,0.0
+nutrabay,2026-03-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2026-04-01,delivery,Delivery late or failed,1,3,3,100.0,0.0,100.0
+nutrabay,2026-04-01,refund,Refund or return,2,3,1,33.3,33.3,25.0
+nutrabay,2026-04-01,support,Support unreachable,3,3,2,66.7,-33.3,75.0
+nutrabay,2026-04-01,authenticity,"Fake, expired or wrong product",4,3,0,0.0,0.0,0.0
+nutrabay,2026-04-01,app,"App, payment or checkout",5,3,0,0.0,0.0,0.0
+nutrabay,2026-05-01,delivery,Delivery late or failed,1,1,1,100.0,0.0,100.0
+nutrabay,2026-05-01,refund,Refund or return,2,1,0,0.0,-33.3,20.0
+nutrabay,2026-05-01,support,Support unreachable,3,1,1,100.0,33.3,80.0
+nutrabay,2026-05-01,authenticity,"Fake, expired or wrong product",4,1,1,100.0,100.0,20.0
+nutrabay,2026-05-01,app,"App, payment or checkout",5,1,0,0.0,0.0,0.0
+nutrabay,2026-06-01,delivery,Delivery late or failed,1,2,2,100.0,0.0,100.0
+nutrabay,2026-06-01,refund,Refund or return,2,2,0,0.0,0.0,16.7
+nutrabay,2026-06-01,support,Support unreachable,3,2,0,0.0,-100.0,50.0
+nutrabay,2026-06-01,authenticity,"Fake, expired or wrong product",4,2,1,50.0,-50.0,33.3
+nutrabay,2026-06-01,app,"App, payment or checkout",5,2,0,0.0,0.0,0.0
+nutrabay,2026-07-01,delivery,Delivery late or failed,1,8,4,50.0,-50.0,63.6
+nutrabay,2026-07-01,refund,Refund or return,2,8,1,12.5,12.5,9.1
+nutrabay,2026-07-01,support,Support unreachable,3,8,2,25.0,25.0,27.3
+nutrabay,2026-07-01,authenticity,"Fake, expired or wrong product",4,8,0,0.0,-50.0,18.2
+nutrabay,2026-07-01,app,"App, payment or checkout",5,8,0,0.0,0.0,0.0
+nutrabay,2026-08-01,delivery,Delivery late or failed,1,3,1,33.3,-16.7,53.8
+nutrabay,2026-08-01,refund,Refund or return,2,3,1,33.3,20.8,15.4
+nutrabay,2026-08-01,support,Support unreachable,3,3,2,66.7,41.7,30.8
+nutrabay,2026-08-01,authenticity,"Fake, expired or wrong product",4,3,2,66.7,66.7,23.1
+nutrabay,2026-08-01,app,"App, payment or checkout",5,3,0,0.0,0.0,0.0
+nutrabay,2026-09-01,delivery,Delivery late or failed,1,3,3,100.0,66.7,57.1
+nutrabay,2026-09-01,refund,Refund or return,2,3,2,66.7,33.3,28.6
+nutrabay,2026-09-01,support,Support unreachable,3,3,2,66.7,0.0,42.9
+nutrabay,2026-09-01,authenticity,"Fake, expired or wrong product",4,3,1,33.3,-33.3,21.4
+nutrabay,2026-09-01,app,"App, payment or checkout",5,3,0,0.0,0.0,0.0
+nutrabay,2026-10-01,delivery,Delivery late or failed,1,5,5,100.0,0.0,81.8
+nutrabay,2026-10-01,refund,Refund or return,2,5,3,60.0,-6.7,54.5
+nutrabay,2026-10-01,support,Support unreachable,3,5,5,100.0,33.3,81.8
+nutrabay,2026-10-01,authenticity,"Fake, expired or wrong product",4,5,3,60.0,26.7,54.5
+nutrabay,2026-10-01,app,"App, payment or checkout",5,5,0,0.0,0.0,0.0
+nutrabay,2026-11-01,delivery,Delivery late or failed,1,2,2,100.0,0.0,100.0
+nutrabay,2026-11-01,refund,Refund or return,2,2,0,0.0,-60.0,50.0
+nutrabay,2026-11-01,support,Support unreachable,3,2,2,100.0,0.0,90.0
+nutrabay,2026-11-01,authenticity,"Fake, expired or wrong product",4,2,0,0.0,-60.0,40.0
+nutrabay,2026-11-01,app,"App, payment or checkout",5,2,1,50.0,50.0,10.0
+nutrabay,2026-12-01,delivery,Delivery late or failed,1,1,1,100.0,0.0,100.0
+nutrabay,2026-12-01,refund,Refund or return,2,1,0,0.0,0.0,37.5
+nutrabay,2026-12-01,support,Support unreachable,3,1,0,0.0,-100.0,87.5
+nutrabay,2026-12-01,authenticity,"Fake, expired or wrong product",4,1,0,0.0,0.0,37.5
+nutrabay,2026-12-01,app,"App, payment or checkout",5,1,0,0.0,-50.0,12.5

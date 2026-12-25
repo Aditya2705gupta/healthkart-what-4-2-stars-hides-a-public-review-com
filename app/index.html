@@ -1,24 +1,256 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>What 4.2 stars hides: a public review complaint audit by theme and month</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root { --page: #f0f2f5; --panel: #fff; --text: #1c1e21; --text-2: #65676b; --line: #e4e6eb; --blue: #0866ff; }
+    /* Hub design master (templates/design/tokens.css); accent set to HealthKart teal, darkened for AA contrast. */
+    :root {
+      --font: "Roboto", -apple-system, "Segoe UI", Arial, sans-serif;
+      --bg: #f1f4f7; --surface: #fff; --surface-2: #e9eef2; --line: rgba(5, 54, 89, .1); --line-strong: #ccd3db;
+      --text: #0a1317; --text-2: #445564; --text-3: #5f6f7d;
+      --accent: #007a7d; --accent-ink: #fff; --accent-soft: #e0f3f3;
+      --pos: #0d7a24; --pos-soft: #dff2e3; --warn: #753f07; --warn-soft: #fbf0d0; --neg: #b3112e; --neg-soft: #fbe3e6;
+      --blue: #0057b8; --blue-soft: #e3eefb;
+      --track: #e1e6eb; --focus: #0064e0; --heat: 0, 122, 125;
+      --stage: #0a1317; --on-stage: #fff; --on-stage-2: rgba(255, 255, 255, .64); --stage-line: rgba(255, 255, 255, .14); --stage-accent: #5fd4d6;
+      --shadow-low: 0 1px 1px rgba(0, 0, 0, .1), 0 2px 8px rgba(0, 0, 0, .1);
+      --shadow-med: 0 1px 2px rgba(0, 0, 0, .1), 0 2px 12px rgba(0, 0, 0, .1);
+      --shadow-high: 0 2px 2px rgba(0, 0, 0, .1), 0 8px 24px rgba(0, 0, 0, .1);
+      --shadow-device: 0 12px 24px rgba(0, 0, 0, .2), 0 40px 80px rgba(0, 0, 0, .35);
+      --r-inner: 8px; --r-el: 12px; --r-con: 16px;
+      --panel: var(--surface); --bar-dark: #26303d;
+      /* the phone keeps HealthKart's own light look in both themes */
+      --hk: #007a7d; --hk-soft: #e3f5f5; --app-bg: #f3f5f7; --app-text: #1d2327; --app-text-2: #5d666d; --app-line: #e3e7ea;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111112; --surface: #1f1f22; --surface-2: #28292c; --line: rgba(242, 244, 246, .1); --line-strong: #494d53;
+      --text: #dfe2e5; --text-2: #b0b5bb; --text-3: #8f959d;
+      --accent: #3fc1c4; --accent-ink: #062224; --accent-soft: #15302f;
+      --pos: #5cc08f; --pos-soft: #16291e; --warn: #f2c00b; --warn-soft: #2e2711; --neg: #ff8a93; --neg-soft: #3a1d20;
+      --blue: #8cbcff; --blue-soft: #172a45;
+      --track: #2c2e33; --focus: #3e9efb; --bar-dark: #000; --heat: 63, 193, 196;
+      --stage: #000; --shadow-low: 0 1px 1px rgba(0, 0, 0, .2), 0 2px 8px rgba(0, 0, 0, .2);
+      --shadow-med: 0 1px 2px rgba(0, 0, 0, .2), 0 2px 12px rgba(0, 0, 0, .2);
+    }
     * { box-sizing: border-box; }
-    body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
-    h1 { font-size: 22px; margin: 0; flex: 1; }
-    .panel { background: var(--panel); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.12); padding: 20px; margin: 16px 0; }
-    .btn { border: 0; border-radius: 6px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--line); cursor: pointer; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    footer { color: var(--text-2); font-size: 13px; padding-bottom: 32px; }
-    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
-    dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/20px var(--font); }
+    button, select, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .num, td.n, th.n { font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+    h2 { font-size: 17px; line-height: 24px; font-weight: 700; margin: 0 0 12px; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+    .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
+    .topbar h1 { font-size: 17px; line-height: 24px; font-weight: 700; margin: 0; }
+    .topbar .sub { color: var(--text-2); font-size: 12px; padding-left: 12px; border-left: 1px solid var(--line-strong); }
+    .topbar .actions { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--r-inner); height: 36px; padding: 0 16px; cursor: pointer; font-size: 14px; font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+    .btn:hover { background: var(--surface-2); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+    .btn-accent:hover { background: var(--accent); filter: brightness(1.06); }
+
+    .switch { position: relative; width: 32px; height: 18px; border-radius: 9px; border: 0; padding: 0; background: var(--line-strong); cursor: pointer; flex: none; }
+    .switch .knob { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+    @media (prefers-reduced-motion: no-preference) { .switch .knob { transition: transform .175s cubic-bezier(.24, 1, .4, 1); } }
+    .switch[aria-checked="true"] { background: var(--accent); }
+    .switch[aria-checked="true"] .knob { transform: translateX(14px); }
+    .theme { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+
+    /* the stage: the one dark band */
+    .stage { background: var(--stage); color: var(--on-stage); }
+    .stage .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 4px 12px; border: 1px solid var(--stage-line); border-radius: 99px; font-size: 12px; color: var(--on-stage-2); }
+    .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--stage-accent); }
+    .headline { font-size: 40px; line-height: 50px; font-weight: 400; letter-spacing: -.02em; margin: 0 0 24px; max-width: 560px; }
+    .stat { display: flex; align-items: center; gap: 14px; margin: 0; }
+    .stat b { font-size: 42px; line-height: 52px; font-weight: 400; letter-spacing: -.02em; color: var(--stage-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stat span { font-size: 14px; color: var(--on-stage); font-weight: 500; }
+    .stat small { display: block; font-size: 12px; color: var(--on-stage-2); font-weight: 400; }
+
+    .story { background: var(--surface); color: var(--text); border-radius: var(--r-con); box-shadow: var(--shadow-med); padding: 20px 24px; display: grid; gap: 16px; }
+    .flow-row { display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: start; }
+    .flow-row + .flow-row { border-top: 1px solid var(--line); padding-top: 16px; }
+    .flow-label { font-size: 12px; font-weight: 700; color: var(--text-2); padding-top: 4px; }
+    .flow-label.fix { color: var(--pos); }
+    .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 12px; }
+    .flow li { position: relative; padding: 30px 12px 0 0; font-size: 12px; line-height: 16px; font-weight: 500; flex: 1 1 0; min-width: 84px; max-width: 150px; }
+    .flow li::before { content: ""; position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); z-index: 1; }
+    .flow li::after { content: ""; position: absolute; top: 11px; left: 30px; right: 6px; height: 2px; border-radius: 1px; background: var(--line-strong); }
+    .flow li:last-child::after { display: none; }
+    .flow li.bad { color: var(--neg); } .flow li.bad::before { border-color: var(--neg); background: var(--neg-soft); }
+    .flow li.bad::after { background: var(--neg); opacity: .5; }
+    .flow li.new { font-weight: 700; } .flow li.new::before { background: var(--text); border-color: var(--text); }
+    .flow li.good { color: var(--pos); font-weight: 700; } .flow li.good::before { background: var(--pos); border-color: var(--pos); }
+    .flow-note { margin: 0 0 0 64px; font-size: 12px; color: var(--text-2); min-height: 32px; }
+
+    .switchbar { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 32px 0 24px; }
+    .viewswitch { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; box-shadow: var(--shadow-low); }
+    .viewswitch .side { color: var(--text-2); cursor: pointer; white-space: nowrap; }
+    .viewswitch .side.on { color: var(--text); font-weight: 700; }
+    .live { margin: 0; font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+    .live b { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #0d8626; box-shadow: 0 0 0 4px var(--pos-soft); }
+    main.wrap { padding-bottom: 64px; }
+    .side-tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 10px; margin-bottom: 8px; background: var(--accent-soft); color: var(--accent); }
+    [data-theme="dark"] .side-tag { color: var(--text); }
+    .team .side-tag { background: var(--surface-2); color: var(--text); }
+
+    /* customer side: phone first, controls beside it */
+    .cust:not([hidden]) { display: grid; grid-template-columns: 376px minmax(0, 520px); gap: 56px; align-items: start; }
+    .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-inner); overflow: hidden; background: var(--surface); }
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg label { padding: 7px 14px; cursor: pointer; font-size: 14px; font-weight: 500; border-left: 1px solid var(--line-strong); }
+    .seg label:first-of-type { border-left: 0; }
+    .seg input:checked + label { background: var(--accent); color: var(--accent-ink); }
+    .seg input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .howto { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-el); box-shadow: var(--shadow-low); padding: 14px 16px 14px 64px; min-height: 84px; font-size: 15px; font-weight: 500; margin: 16px 0; }
+    .howto::before { content: ""; position: absolute; left: 16px; top: 14px; width: 36px; height: 36px; border-radius: 9px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='20' x='5' y='2' rx='2' ry='2'/%3E%3Cpath d='M12 18h.01'/%3E%3C/svg%3E") center / 18px no-repeat; }
+    .howto b { display: block; font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    [data-theme="dark"] .howto b { color: var(--text-2); }
+    .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .timeline li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+    .timeline li i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+    .timeline li.done { color: var(--text); } .timeline li.done i { background: var(--text); border-color: var(--text); }
+    .timeline li.bad { color: var(--neg); } .timeline li.bad i { background: var(--neg-soft); border-color: var(--neg); }
+    .timeline li.good { color: var(--pos); font-weight: 700; } .timeline li.good i { background: var(--pos); border-color: var(--pos); }
+    .row-btns { display: flex; gap: 12px; margin-top: 16px; }
+
+    .phone { position: relative; width: 360px; height: 720px; border: 8px solid #0d0d0f; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; background: var(--app-bg); color: var(--app-text); box-shadow: var(--shadow-device); order: -1; }
+    .phone > * { flex-shrink: 0; }
+    .ph-status { display: flex; justify-content: space-between; padding: 8px 20px 4px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: #fff; color: #1d2327; }
+    .appbar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--app-line); }
+    .appbar img { height: 28px; width: 28px; display: block; border-radius: 4px; }
+    .appbar b { font-size: 16px; font-weight: 700; }
+    .appbar span { margin-left: auto; font-size: 12px; color: var(--app-text-2); }
+    .ph-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .screen { padding: 14px 12px; display: grid; gap: 12px; align-content: start; }
+    .acard { background: #fff; border-radius: 12px; padding: 14px; display: grid; gap: 8px; }
+    .prod { display: flex; gap: 12px; align-items: center; }
+    .tub { width: 52px; height: 52px; border-radius: 10px; background: var(--hk-soft); color: var(--hk); display: grid; place-items: center; flex: none; }
+    .prod b { display: block; font-size: 14px; line-height: 18px; } .prod span { font-size: 12px; color: var(--app-text-2); }
+    .kv { display: flex; justify-content: space-between; font-size: 13px; padding-top: 8px; border-top: 1px solid var(--app-line); }
+    .kv b { font-weight: 500; }
+    .late { color: #a3141f; font-weight: 700; }
+    .abtn { border: 0; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: 700; background: var(--hk); color: #fff; cursor: pointer; width: 100%; }
+    .abtn.ghost { background: #fff; color: var(--hk); border: 1.5px solid var(--hk); }
+    .alink { background: none; border: 0; padding: 6px 0; color: var(--hk); font-size: 14px; font-weight: 700; cursor: pointer; justify-self: center; }
+    .phone :focus-visible { outline: 2px solid var(--hk); outline-offset: 2px; }
+    .status { border-radius: 12px; padding: 14px; display: grid; gap: 8px; background: #fff; }
+    .status strong { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .status p { margin: 0; font-size: 13px; line-height: 18px; color: var(--app-text-2); }
+    .st-warn { border: 1.5px solid #e9af08; } .st-warn strong { color: #6b3d00; }
+    .st-ok strong { color: #0d7a24; } .st-bad strong { color: #a3141f; }
+    .bubble { background: #fff; border-radius: 12px 12px 12px 2px; padding: 10px 12px; font-size: 13px; line-height: 18px; max-width: 85%; }
+    .bubble.me { justify-self: end; background: var(--hk-soft); border-radius: 12px 12px 2px 12px; }
+    .bubble small { display: block; color: var(--app-text-2); font-size: 11px; margin-top: 2px; }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+    .steps li { display: flex; gap: 8px; align-items: center; color: var(--app-text-2); }
+    .steps li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #b8c0c6; flex: none; }
+    .steps li.on { color: var(--app-text); font-weight: 500; } .steps li.on::before { background: var(--hk); border-color: var(--hk); }
+    .review { border: 1.5px dashed #a3141f; }
+    .stars { color: #a3141f; font-weight: 700; letter-spacing: 2px; }
+    .ph-more { padding: 0 12px 16px; display: grid; gap: 10px; }
+    .ph-card { background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 18px; display: grid; gap: 8px; }
+    .ph-card h4 { margin: 0; font-size: 14px; font-weight: 700; }
+    .ph-li { display: flex; justify-content: space-between; gap: 12px; }
+    .ph-li + .ph-li { border-top: 1px solid var(--app-line); padding-top: 8px; }
+    .ph-li span:last-child { color: var(--app-text-2); font-size: 12px; }
+    .ph-nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: #fff; border-top: 1px solid var(--app-line); padding: 8px 0 10px; font-size: 11px; color: #646c72; text-align: center; }
+    .ph-nav .on { color: var(--hk); font-weight: 700; }
+    @media (prefers-reduced-motion: no-preference) { .pulse { animation: nudge 1.6s ease-in-out infinite; } }
+    @keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(0, 122, 125, .5); } 50% { box-shadow: 0 0 0 6px rgba(0, 122, 125, 0); } }
+
+    /* team side: flat cards with a border and dark "internal" title bars */
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-con); overflow: hidden; }
+    .panel + .panel { margin-top: 16px; }
+    .panel-bar { background: var(--bar-dark); color: #fff; padding: 10px 18px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .panel-bar span { font-weight: 400; opacity: .8; }
+    .panel-body { padding: 18px; }
+    .src-note { margin: 0 0 16px; padding: 8px 12px; background: var(--blue-soft); color: var(--text); border-radius: var(--r-inner); font-size: 13px; min-height: 52px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; margin-bottom: 16px; }
+    .lbl { font-weight: 700; font-size: 13px; margin-bottom: 6px; display: block; }
+    select { height: 36px; padding: 0 8px; border-radius: var(--r-inner); border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); max-width: 100%; }
+    input[type=range] { width: 220px; max-width: 100%; accent-color: var(--accent); }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .kpi { padding: 12px 12px 12px 0; min-width: 0; }
+    .kpi + .kpi { padding-left: 14px; border-left: 1px solid var(--line); }
+    .kpi .label { font-size: 12px; color: var(--text-2); }
+    .kpi b { display: block; font-size: 24px; line-height: 32px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .kpi small { display: block; font-size: 12px; color: var(--text-2); min-height: 16px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 12px; font-weight: 700; color: var(--text-2); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    td.n, th.n { text-align: right; white-space: nowrap; }
+    .heat th.m, .heat td.c { text-align: center; padding: 4px 2px; min-width: 44px; }
+    .heat th.m small { display: block; font-weight: 400; }
+    .heat td.theme { white-space: nowrap; font-weight: 500; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    .heat th:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    .cell { width: 100%; min-width: 40px; height: 34px; border: 0; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); background: rgba(var(--heat), var(--a, 0)); }
+    .cell.hi { color: #fff; } [data-theme="dark"] .cell.hi { color: #062224; }
+    .cell.worst { box-shadow: inset 0 0 0 2px #e9af08; }
+    .cell.sel { outline: 2px solid var(--text); outline-offset: 1px; }
+    .cell:disabled { cursor: default; color: var(--text-3); background: transparent; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 4px; padding: 1px 8px; white-space: nowrap; }
+    .b-up { background: var(--warn-soft); color: var(--warn); }
+    .b-down { background: var(--pos-soft); color: var(--pos); }
+    .b-flat { background: var(--surface-2); color: var(--text-2); font-weight: 500; }
+    .b-theme { background: var(--surface-2); color: var(--text-2); font-weight: 500; margin-right: 4px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-2); margin-top: 10px; }
+    .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 6px; }
+    .quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; min-height: 120px; }
+    .quotes li { border-left: 3px solid var(--line-strong); padding: 4px 0 4px 12px; font-size: 14px; }
+    .quotes li p { margin: 0 0 4px; }
+    .quotes .meta { font-size: 12px; color: var(--text-2); }
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+    .two .panel + .panel { margin-top: 0; }
+    .cost { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .cost div { border: 1px solid var(--line); border-radius: var(--r-inner); padding: 10px 12px; }
+    .cost b { display: block; font-size: 20px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .cost span { font-size: 12px; color: var(--text-2); }
+    .sub { color: var(--text-2); font-size: 12px; }
+    .verify p { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }
+    .verify ul { margin: 0; padding-left: 18px; font-size: 14px; }
+    .verify li { margin-bottom: 4px; }
+    .verify a { color: var(--accent); font-weight: 700; }
+    [data-theme="dark"] .verify a { color: var(--blue); }
+    dialog { background: var(--surface); color: var(--text); border: 0; border-radius: var(--r-con); padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-shadow: var(--shadow-high); }
+    dialog dt { font-weight: 700; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
+
+    @media (max-width: 1060px) { .stage .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 40px; padding-bottom: 40px; } .headline { font-size: 30px; line-height: 38px; } }
+    @media (max-width: 960px) { .cust:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 24px; } .phone { margin: 0 auto; } .two { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi:nth-child(3) { padding-left: 0; border-left: 0; }
+      .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .hide-sm { display: none; }
+      .cost { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 12px; }
+      .topbar .sub { display: none; }
+      .topbar .actions { margin-left: 0; }
+      .stat b { font-size: 34px; line-height: 42px; }
+      .story { padding: 16px; }
+      .flow-row { grid-template-columns: 1fr; }
+      .flow-note { margin-left: 0; }
+      .flow li { min-width: 0; padding-right: 6px; font-size: 11px; line-height: 14px; overflow-wrap: anywhere; }
+      .flow li::after { left: 28px; right: 2px; }
+      .phone { width: 100%; max-width: 360px; height: 680px; }
+      .panel-body { padding: 12px; }
+      .viewswitch { gap: 8px; padding: 8px 12px; } .viewswitch .side { font-size: 13px; }
+      .seg label { padding: 7px 10px; }
+    }
   </style>
   <script>
     // Live site only (*.vercel.app): the data comes from /api/data and usage goes to PostHog. Locally and in
@@ -40,44 +272,409 @@
       };
       document.head.append(s);
     }
+    // Theme before first paint: light unless the visitor chose dark.
+    document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
   </script>
 </head>
 <body>
-  <header>
-    <h1>What 4.2 stars hides: a public review complaint audit by theme and month</h1>
-    <button class="btn" id="about">About</button>
-    <button class="btn btn-blue" id="g-start">Guide me</button>
+  <header class="topbar">
+    <div class="wrap">
+      <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+      <h1>Review complaint scorecard</h1>
+      <span class="sub">Prototype for HealthKart, public App Store reviews</span>
+      <div class="actions">
+        <span class="theme">Dark theme <button class="switch" id="themetoggle" role="switch" aria-checked="false" aria-label="Dark theme"><span class="knob"></span></button></span>
+        <button class="btn btn-accent" id="g-start">Guide me</button>
+        <button class="btn" id="about">About</button>
+      </div>
+    </div>
   </header>
-  <main>
-    <section class="panel" id="app">
-      <!-- The prototype: one screen, real inputs that recompute results from the data in this folder. -->
+
+  <section class="stage" aria-label="The finding">
+    <div class="wrap">
+      <div>
+        <p class="kicker">HealthKart app reviews at 1 and 2 stars, coded by theme</p>
+        <p class="headline" id="headline">Behind the star rating, late delivery is the complaint that keeps growing</p>
+        <p class="stat"><b id="stat-n">–</b><span id="stat-t">of 1 and 2 star reviews mention a late or failed delivery<small>public App Store reviews</small></span></p>
+      </div>
+      <section class="story" aria-label="The problem and the fix">
+        <div class="flow-row">
+          <span class="flow-label">Today</span>
+          <ol class="flow">
+            <li>Prepaid order</li><li>Promised date passes</li><li class="bad">Chat repeats "24 to 48 hours"</li><li class="bad">No complaint option</li><li class="bad">1 star review</li>
+          </ol>
+        </div>
+        <div class="flow-row">
+          <span class="flow-label fix">Fix</span>
+          <ol class="flow">
+            <li>Prepaid order</li><li>Promised date passes</li><li class="new">App shows the delay</li><li class="new">Complaint with a ticket</li><li class="good">Refund or delivery, tracked</li>
+          </ol>
+        </div>
+        <p class="flow-note" id="flow-note"></p>
+      </section>
+    </div>
+  </section>
+
+  <div class="wrap switchbar">
+    <div class="viewswitch">
+      <span class="side side-c on" data-view="cust">Customer view</span>
+      <button class="switch" id="viewtoggle" role="switch" aria-checked="false" aria-label="Show the HealthKart team view"><span class="knob"></span></button>
+      <span class="side side-t" data-view="team">HealthKart team view</span>
+    </div>
+    <p class="live"><span class="live-dot" aria-hidden="true"></span><b>Live prototype</b> <span id="live-hint">An order is 6 days late. Try both versions of the app.</span></p>
+  </div>
+
+  <main class="wrap">
+    <section class="cust" id="cust" aria-labelledby="cust-title">
+      <div class="controls-c">
+        <span class="side-tag">Customer view</span>
+        <h2 id="cust-title">A prepaid order, 6 days past its promised date</h2>
+        <div class="seg" role="radiogroup" aria-label="Version of the app">
+          <input type="radio" name="mode" id="m-today" value="today"><label for="m-today">Today's app</label>
+          <input type="radio" name="mode" id="m-fix" value="fix" checked><label for="m-fix">With the fix</label>
+        </div>
+        <div class="howto" id="howto" aria-live="polite"></div>
+        <ol class="timeline" id="timeline"></ol>
+        <div class="row-btns"><button class="btn" id="restart">Start over</button></div>
+      </div>
+      <div class="phone">
+        <div class="ph-status" aria-hidden="true"><span>9:41</span><span>4G 76%</span></div>
+        <div class="appbar"><img src="logo.png" alt="HealthKart" width="28" height="28"><b>My orders</b><span>Order #A1042</span></div>
+        <div class="ph-scroll">
+          <div class="screen" id="screen" aria-live="polite"></div>
+          <div class="ph-more" aria-hidden="true">
+            <div class="ph-card"><h4>Delivery address</h4><div class="ph-li"><span>Home</span><span>Gurugram 122001</span></div></div>
+            <div class="ph-card"><h4>Payment</h4><div class="ph-li"><span>UPI, prepaid</span><span>Rs 2,000</span></div><div class="ph-li"><span>HK Cash earned</span><span>Pending</span></div></div>
+          </div>
+        </div>
+        <div class="ph-nav" aria-hidden="true"><span>Home</span><span>Categories</span><span class="on">Orders</span><span>Account</span></div>
+      </div>
+    </section>
+
+    <section class="team" id="team" aria-labelledby="sc-title" hidden>
+      <span class="side-tag">HealthKart team view</span>
+      <div class="panel">
+        <div class="panel-bar">Complaint scorecard <span id="updated">internal</span></div>
+        <div class="panel-body">
+          <h2 id="sc-title">Which complaint is growing, month by month</h2>
+          <p class="src-note" id="src-note">Public App Store reviews.</p>
+          <div class="controls">
+            <div><label class="lbl" for="app">App</label>
+              <select id="app"><option value="healthkart">HealthKart</option><option value="muscleblaze">MuscleBlaze (HealthKart brand)</option><option value="nutrabay">Nutrabay (competitor)</option></select></div>
+            <div><label class="lbl" for="period">Period</label>
+              <select id="period"><option value="6">Last 6 full months</option><option value="12" selected>Last 12 full months</option><option value="0">Every month scraped</option></select></div>
+            <div><label class="lbl" for="measure">Cells show</label>
+              <select id="measure"><option value="share_pct">Share in the month</option><option value="share_3m_pct">3-month rolling share</option></select></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="label">App Store rating</div><b id="k-store">–</b><small id="k-store-s"></small></div>
+            <div class="kpi"><div class="label">Written reviews, average</div><b id="k-avg">–</b><small id="k-avg-s"></small></div>
+            <div class="kpi"><div class="label">At 1 or 2 stars</div><b id="k-neg">–</b><small id="k-neg-s"></small></div>
+            <div class="kpi"><div class="label">Largest theme</div><b id="k-top">–</b><small id="k-top-s"></small></div>
+          </div>
+          <div class="table-wrap">
+            <table class="heat" id="heat">
+              <thead id="heat-head"></thead>
+              <tbody id="heat-rows"></tbody>
+            </table>
+          </div>
+          <div class="legend"><span><i style="background:rgba(var(--heat),.15)"></i>Share of that month's 1 and 2 star reviews</span><span><i style="box-shadow:inset 0 0 0 2px #e9af08"></i>Worst full month (5 or more reviews)</span><span>Grey: no negative reviews that month</span></div>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <div class="panel-bar"><span style="opacity:1;font-weight:700" id="q-title">Example wording</span> <span>internal</span></div>
+          <div class="panel-body"><ul class="quotes" id="quotes" aria-live="polite"></ul></div>
+        </div>
+        <div class="panel">
+          <div class="panel-bar">What the largest theme costs <span>assumptions</span></div>
+          <div class="panel-body">
+            <p class="sub" style="margin:0 0 12px" id="cost-note">Per 1,000 orders that go wrong.</p>
+            <div class="controls" style="margin:0">
+              <div><label class="lbl" for="aov">Order value: Rs <span id="aov-v">2,000</span></label>
+                <input type="range" id="aov" min="500" max="5000" step="100" value="2000"></div>
+              <div><label class="lbl" for="contacts">Contacts per issue: <span id="contacts-v">3</span></label>
+                <input type="range" id="contacts" min="1" max="6" step="1" value="3"></div>
+            </div>
+            <div class="cost">
+              <div><b id="c-issues">–</b><span id="c-issues-l">issues</span></div>
+              <div><b id="c-contacts">–</b><span>support contacts</span></div>
+              <div><b id="c-refund">–</b><span>held in refunds</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <div class="panel-bar">How well the coder reads reviews <span>held-out check</span></div>
+          <div class="panel-body">
+            <table>
+              <thead><tr><th>Theme</th><th class="n">Hand-labelled</th><th class="n">Precision</th><th class="n">Recall</th></tr></thead>
+              <tbody id="acc-rows"></tbody>
+            </table>
+            <p class="sub" style="margin:10px 0 0" id="acc-note"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-bar">Check the numbers <span>source</span></div>
+          <div class="panel-body verify">
+            <p>Every number on this screen comes from these SQL queries over the CSV files.</p>
+            <ul>
+              <li><a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/sql/queries.sql#L29-L54" target="_blank" rel="noopener">Theme share by month SQL</a> (the cells, LAG and the 3-month window)</li>
+              <li><a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/sql/queries.sql#L8-L27" target="_blank" rel="noopener">Store rating and review totals SQL</a> and <a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/sql/queries.sql#L56-L72" target="_blank" rel="noopener">rating by month SQL</a></li>
+              <li><a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/sql/queries.sql#L87-L115" target="_blank" rel="noopener">Growing or shrinking SQL</a> and <a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/sql/queries.sql#L117-L137" target="_blank" rel="noopener">worst month SQL</a></li>
+              <li><a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/sql/queries.sql#L149-L168" target="_blank" rel="noopener">Coder accuracy SQL</a> and <a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/sql/queries.sql#L170-L202" target="_blank" rel="noopener">largest theme cost SQL</a></li>
+              <li><a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/data/live/reviews.csv" target="_blank" rel="noopener">data/live/reviews.csv</a> (the reviews, fetched), <a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/data/theme_rules.csv" target="_blank" rel="noopener">data/theme_rules.csv</a> (the coder) and <a href="https://github.com/Aditya2705gupta/healthkart-what-4-2-stars-hides-a-public-review-com/blob/main/data/hand_labels.csv" target="_blank" rel="noopener">data/hand_labels.csv</a> (100 hand-labelled reviews)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <dialog id="intro" aria-labelledby="intro-title">
-    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">What 4.2 stars hides: a public review complaint audit by theme and month</h2>
+    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">What 4.2 stars hides</h2>
     <dl id="intro-body"></dl>
-    <form method="dialog" style="margin-top:16px"><button class="btn btn-blue">Try it</button></form>
+    <form method="dialog" style="margin-top:16px"><button class="btn btn-accent">Try it</button></form>
   </dialog>
   <script>
     // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
     const intro = document.getElementById("intro");
     fetch("project.json").then((r) => r.json()).then(({ intro: i }) => {
       const rows = [["The problem", i.problem], ["Evidence", i.evidence], ["What this does", i.solution], ["Try first", i.tryFirst]];
-      document.getElementById("intro-body").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd></dd>`).join("");
+      document.getElementById("intro-body").innerHTML = rows.map(() => "<dt></dt><dd></dd>").join("");
+      document.querySelectorAll("#intro-body dt").forEach((dt, n) => (dt.textContent = rows[n][0]));
       document.querySelectorAll("#intro-body dd").forEach((dd, n) => (dd.textContent = rows[n][1]));
-      if (!localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
+      if (!navigator.webdriver && !localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
     }).catch(() => {});
     document.getElementById("about").onclick = () => intro.showModal();
 
+    const $ = (id) => document.getElementById(id);
+    const fmt = (v, d = 0) => Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const rupees = (v) => (v >= 1e5 ? `Rs ${fmt(v / 1e5, 2)} lakh` : `Rs ${fmt(v)}`);
+    const monthName = (iso, long) => new Date(iso.slice(0, 7) + "-01T00:00:00").toLocaleDateString("en-GB", long ? { month: "long", year: "numeric" } : { month: "short" });
+    const ICON = {
+      warn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+      ok: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+      bad: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
+      box: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+    };
+
+    // ---- Customer view: order #A1042, promised 12 Dec, still "out for delivery" on 18 Dec ----
+    let mode = "fix", stage = "order";   // today: order | chat | stuck ; fix: order | ticket | refunded
+    function steps() {
+      if (mode === "today") return [["Order paid, promised by 12 Dec", "done"], ["18 Dec: still out for delivery", "done"],
+        ["Chat says \"24 to 48 hours\"", stage !== "order" ? "bad" : ""], ["Same reply again, no complaint option", stage === "stuck" ? "bad" : ""],
+        ["Customer writes a 1 star review", stage === "stuck" ? "bad" : ""]];
+      return [["Order paid, promised by 12 Dec", "done"], ["App shows: 6 days late, courier has no new date", "done"],
+        ["Complaint raised, ticket with a reply time", stage !== "order" ? "done" : ""], ["Cancel and refund in one tap", stage === "refunded" ? "good" : ""],
+        ["Refund date shown and tracked", stage === "refunded" ? "good" : ""]];
+    }
+    const ORDER = `<div class="acard"><div class="prod"><span class="tub">${ICON.box}</span><div><b>MuscleBlaze Biozyme Performance Whey, 1 kg</b><span>Sample order, Rs 2,000, prepaid</span></div></div>
+      <div class="kv"><span>Ordered</span><b>3 Dec</b></div><div class="kv"><span>Promised by</span><b>12 Dec</b></div>
+      <div class="kv"><span>Status</span><b>Out for delivery</b></div></div>`;
+    function screen() {
+      if (mode === "today") {
+        if (stage === "order") return ORDER + `<button class="abtn pulse" id="help">Need help</button>`;
+        const chat = `<div class="bubble me">Where is my order? It was due on 12 Dec.</div>
+          <div class="bubble">Your order will be delivered within 24 to 48 hours. Is there anything else I can help with?<small>HK assistant</small></div>`;
+        if (stage === "chat") return chat + `<button class="abtn pulse" id="again">Ask again</button>`;
+        return chat + `<div class="bubble me">It has been 6 days. I want to raise a complaint.</div>
+          <div class="bubble">Your order will be delivered within 24 to 48 hours.<small>HK assistant</small></div>
+          <div class="status review"><strong class="st-bad">${ICON.bad}No complaint option, no call option</strong>
+          <p><span class="stars" aria-label="1 star">1/5</span> "There is no proper complaint option or customer support to resolve this issue."</p><p>Real review, Google Play, Dec 2026</p></div>`;
+      }
+      const late = `<div class="status st-warn"><strong>${ICON.warn}Your order is 6 days late</strong>
+        <p>The courier has not given a new date. You can wait, or cancel and get Rs 2,000 back.</p></div>`;
+      if (stage === "order") return ORDER.replace("<b>Out for delivery</b>", '<b class="late">6 days late</b>') + late
+        + `<button class="abtn pulse" id="complain">Raise a complaint</button>`;
+      const ticket = `<div class="status"><strong>Complaint HK-58213</strong><ol class="steps"><li class="on">Raised 18 Dec, 9:41 am</li>
+        <li class="${stage === "refunded" ? "on" : ""}">Reply by 19 Dec, 6 pm</li><li class="${stage === "refunded" ? "on" : ""}">Closed</li></ol></div>`;
+      if (stage === "ticket") return ticket + `<button class="abtn pulse" id="refund">Cancel and refund now</button><button class="abtn ghost" id="wait">Keep waiting</button>`;
+      return ticket + `<div class="status st-ok"><strong>${ICON.ok}Refund of Rs 2,000 started</strong><p>Back in your UPI account by 21 Dec. We will message you when it lands.</p></div>`;
+    }
+    function render() {
+      $("screen").innerHTML = screen();
+      $("timeline").innerHTML = steps().map(([t, c]) => `<li class="${c}"><i aria-hidden="true"></i><span>${esc(t)}</span></li>`).join("");
+      const tip = mode === "fix"
+        ? stage === "order" ? "The app sees the promised date has passed and says so. Tap \"Raise a complaint\" in the phone."
+          : stage === "ticket" ? "The complaint has a number and a reply time. Tap \"Cancel and refund now\"."
+          : "Done in two taps, with a refund date. Now tap \"Today's app\" above to compare."
+        : stage === "order" ? "Today the order just says \"Out for delivery\". Tap \"Need help\" in the phone."
+          : stage === "chat" ? "The assistant gives a stock reply. Tap \"Ask again\"."
+          : "Same reply, no way to complain. Flip the switch above to the HealthKart team view to see how often this happens.";
+      $("howto").innerHTML = "<b>How to try it</b>";
+      $("howto").append(tip);
+      const on = (id, fn) => { if ($(id)) $(id).onclick = fn; };
+      on("help", () => { stage = "chat"; track("step_done", { step: "today_help" }); render(); });
+      on("again", () => { stage = "stuck"; track("step_done", { step: "today_stuck" }); render(); });
+      on("complain", () => { stage = "ticket"; track("step_done", { step: "fix_complaint" }); render(); });
+      on("refund", () => { stage = "refunded"; track("feature_used", { feature: "cancel_refund" }); render(); });
+      on("wait", () => { $("wait").textContent = "We will update you by 19 Dec, 6 pm"; });
+    }
+    function restart() { stage = "order"; render(); }
+    $("restart").onclick = restart;
+    document.querySelectorAll("input[name=mode]").forEach((r) => (r.onchange = () => { mode = r.value; track("step_done", { step: `mode_${mode}` }); restart(); }));
+
+    // ---- One switch between the customer view (default) and the HealthKart team view ----
+    function showView(which) {
+      const team = which === "team";
+      $("cust").hidden = team; $("team").hidden = !team;
+      $("viewtoggle").setAttribute("aria-checked", team);
+      document.querySelector(".side-c").classList.toggle("on", !team);
+      document.querySelector(".side-t").classList.toggle("on", team);
+      $("live-hint").textContent = team ? "Change the app or period, or tap a cell to read the reviews behind it." : "An order is 6 days late. Try both versions of the app.";
+      track("feature_used", { feature: "switch_view", view: which });
+    }
+    $("viewtoggle").onclick = () => showView($("team").hidden ? "team" : "cust");
+    document.querySelectorAll(".viewswitch .side").forEach((e) => (e.onclick = () => showView(e.dataset.view)));
+    if (location.hash === "#team") showView("team");
+
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      $("themetoggle").setAttribute("aria-checked", dark);
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    }
+    $("themetoggle").onclick = () => setTheme(document.documentElement.dataset.theme !== "dark");
+    setTheme(document.documentElement.dataset.theme === "dark");
+
+    // ---- Team view: the scorecard recomputes from the monthly SQL rows for the chosen app and period ----
+    let V = null, lastFull = "", sel = null, picked = false;
+    const APPNAME = { healthkart: "HealthKart", muscleblaze: "MuscleBlaze", nutrabay: "Nutrabay" };
+    const addMonths = (iso, n) => { const d = new Date(iso.slice(0, 7) + "-01T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); };
+    function windowFor(app, n) {   // [from, to] full months; n = 0 means every month scraped
+      const first = V.rating_by_month.find((r) => r.app === app).month;
+      return [n ? addMonths(lastFull, 1 - n) : first, lastFull];
+    }
+    function shares(app, from, to) {   // period share per theme, same arithmetic as theme_trend in SQL
+      const rows = V.theme_share_by_month.filter((r) => r.app === app && r.month >= from && r.month <= to);
+      const neg = V.rating_by_month.filter((r) => r.app === app && r.month >= from && r.month <= to).reduce((a, r) => a + r.neg_reviews, 0);
+      const out = {};
+      rows.forEach((r) => { (out[r.theme] ||= { theme: r.theme, label: r.label, sort: r.sort, hits: 0 }).hits += r.theme_reviews; });
+      return { neg, list: Object.values(out).map((x) => ({ ...x, share: neg ? 100 * x.hits / neg : null })) };
+    }
+    function team() {
+      const app = $("app").value, n = +$("period").value, measure = $("measure").value;
+      const [from, to] = windowFor(app, n);
+      const k = V.kpi_overview.find((r) => r.app === app);
+      const months = V.rating_by_month.filter((r) => r.app === app && r.month >= from);
+      const inP = months.filter((r) => r.month <= to);
+      const nRev = inP.reduce((a, r) => a + r.reviews, 0), nNeg = inP.reduce((a, r) => a + r.neg_reviews, 0);
+      const avg = inP.reduce((a, r) => a + r.avg_rating * r.reviews, 0) / (nRev || 1);
+      $("k-store").textContent = fmt(k.store_rating, 2);
+      $("k-store-s").textContent = `${fmt(k.store_ratings)} ratings, all time`;
+      $("k-avg").textContent = nRev ? fmt(avg, 2) : "–";
+      $("k-avg-s").textContent = `${fmt(nRev)} reviews in the period`;
+      $("k-neg").textContent = nRev ? `${fmt(100 * nNeg / nRev, 1)}%` : "–";
+      $("k-neg-s").textContent = `${fmt(nNeg)} reviews`;
+
+      const cur = shares(app, from, to);
+      const prev = n ? shares(app, addMonths(from, -n), addMonths(from, -1)) : null;
+      cur.list.sort((a, b) => b.share - a.share || a.sort - b.sort);
+      const top = cur.list[0];
+      $("k-top").textContent = top && top.hits ? `${fmt(top.share, 1)}%` : "–";
+      $("k-top-s").textContent = top && top.hits ? top.label : "No negative reviews";
+
+      const worst = Object.fromEntries(V.worst_month.filter((w) => w.app === app).map((w) => [w.theme, w.month]));
+      const cols = months.map((m) => m.month);
+      $("heat-head").innerHTML = `<tr><th>Theme</th><th class="n">Share</th><th class="hide-sm">${n ? `vs ${n} months before` : "vs before"}</th>${months.map((m) =>
+        `<th class="m">${monthName(m.month)}${m.partial_month ? "*" : ""}<small>${m.neg_reviews}</small></th>`).join("")}</tr>`;
+      const cell = Object.fromEntries(V.theme_share_by_month.filter((r) => r.app === app).map((r) => [`${r.theme}|${r.month}`, r]));
+      if (!sel || !cur.list.some((x) => x.theme === sel.theme) || !cols.includes(sel.month)) {
+        const last = [...inP].reverse().find((m) => m.neg_reviews > 0);
+        const w = worst[top.theme] && cols.includes(worst[top.theme]) ? worst[top.theme] : null;   // open on the worst month: the clearest example
+        sel = { theme: top.theme, month: w || (last ? last.month : cols[cols.length - 1]) };
+      }
+      $("heat-rows").innerHTML = cur.list.map((x) => {
+        const p = prev && prev.list.find((y) => y.theme === x.theme), d = p && p.share != null && x.share != null ? x.share - p.share : null;
+        const badge = d == null ? '<span class="badge b-flat">–</span>' : d >= 5 ? `<span class="badge b-up">Up ${fmt(d, 1)} pts</span>`
+          : d <= -5 ? `<span class="badge b-down">Down ${fmt(-d, 1)} pts</span>` : `<span class="badge b-flat">Flat</span>`;
+        return `<tr><td class="theme">${esc(x.label)}</td><td class="n">${x.share == null ? "–" : fmt(x.share, 1) + "%"}</td><td class="hide-sm">${badge}</td>${cols.map((m) => {
+          const c = cell[`${x.theme}|${m}`], v = c && c[measure];
+          if (!c) return `<td class="c"><button class="cell" disabled aria-label="${esc(x.label)}, ${monthName(m, true)}: no negative reviews">·</button></td>`;
+          const cls = ["cell", v >= 55 ? "hi" : "", worst[x.theme] === m ? "worst" : "", sel.theme === x.theme && sel.month === m ? "sel" : ""].join(" ");
+          return `<td class="c"><button class="${cls}" style="--a:${(0.06 + 0.84 * v / 100).toFixed(2)}" data-t="${x.theme}" data-m="${m}" aria-label="${esc(x.label)}, ${monthName(m, true)}: ${fmt(v, 0)}%, ${c.theme_reviews} of ${c.neg_reviews} reviews">${fmt(v, 0)}</button></td>`;
+        }).join("")}</tr>`;
+      }).join("");
+      document.querySelectorAll("#heat-rows .cell[data-t]").forEach((b) => (b.onclick = () => {
+        sel = { theme: b.dataset.t, month: b.dataset.m }; picked = true; track("feature_used", { feature: "cell", theme: sel.theme }); team();
+      }));
+      quotes(app);
+      cost(app, from, to, top);
+      const acc = V.coder_accuracy.filter((r) => r.split === "held_out");
+      $("acc-rows").innerHTML = acc.map((r) => `<tr><td>${r.theme === "all" ? "All themes" : esc((V.theme_share_by_month.find((t) => t.theme === r.theme) || {}).label || r.theme)}</td>
+        <td class="n">${r.labelled}</td><td class="n">${r.precision_pct == null ? "–" : fmt(r.precision_pct, 0) + "%"}</td><td class="n">${r.recall_pct == null ? "–" : fmt(r.recall_pct, 0) + "%"}</td></tr>`).join("");
+    }
+    function quotes(app) {
+      const label = (V.theme_share_by_month.find((t) => t.theme === sel.theme) || {}).label;
+      const rows = V.negative_reviews.filter((r) => r.app === app && r.month === sel.month && r.themes.split(",").includes(sel.theme));
+      $("q-title").textContent = `${label}, ${monthName(sel.month, true)}`;
+      $("quotes").innerHTML = rows.length ? rows.slice(0, 4).map((r) => `<li><p>"${esc(r.text)}${r.text.length >= 320 ? "..." : ""}"</p>
+        <span class="meta">${r.rating} star, ${new Date(r.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${r.themes.split(",").filter((t) => t && t !== sel.theme).map((t) => `<span class="badge b-theme">also ${esc(t)}</span>`).join("")}</span></li>`).join("")
+        + (rows.length > 4 ? `<li class="meta">${rows.length - 4} more in data/live/reviews.csv</li>` : "")
+        : `<li class="meta">No 1 or 2 star review mentions this theme in ${monthName(sel.month, true)}. Tap a shaded cell to read the reviews behind it.</li>`;
+    }
+    function cost(app, from, to, top) {   // same arithmetic as largest_theme_cost in SQL, for the chosen period
+      const aov = +$("aov").value, per = +$("contacts").value;
+      $("aov-v").textContent = fmt(aov); $("contacts-v").textContent = per;
+      const neg = V.negative_reviews.filter((r) => r.app === app && r.month >= from && r.month <= to);
+      if (!neg.length || !top.hits) { ["c-issues", "c-contacts", "c-refund"].forEach((id) => ($(id).textContent = "–")); return; }
+      const hit = neg.filter((r) => r.themes.split(",").includes(top.theme));
+      const withRefund = hit.filter((r) => r.themes.split(",").includes("refund")).length;
+      const issues = 1000 * hit.length / neg.length;
+      $("c-issues").textContent = fmt(issues);
+      $("c-issues-l").textContent = `${top.label.toLowerCase()} issues`;
+      $("c-contacts").textContent = fmt(issues * per);
+      $("c-refund").textContent = rupees(1000 * withRefund / neg.length * aov);
+      $("cost-note").textContent = `Per 1,000 ${APPNAME[app]} orders that go wrong, if they split like the ${fmt(neg.length)} negative reviews in the period. ${withRefund} of ${hit.length} ${top.label.toLowerCase()} reviews also ask for a refund. Both sliders are assumptions.`;
+    }
+    ["app", "period", "measure"].forEach((id) => $(id).addEventListener("change", () => { team(); track("feature_used", { feature: id, value: $(id).value }); }));
+    ["aov", "contacts"].forEach((id) => {
+      $(id).addEventListener("input", team);
+      $(id).addEventListener("change", () => track("feature_used", { feature: id, value: +$(id).value }));
+    });
+
+    loadData().then((d) => {
+      V = d.views;
+      lastFull = addMonths(d.fetched_at.slice(0, 7) + "-01", -1);
+      const t = V.theme_trend.filter((r) => r.app === "healthkart"), del = t.find((r) => r.theme === "delivery"), sup = t.find((r) => r.theme === "support");
+      const c = V.largest_theme_cost.find((r) => r.app === "healthkart"), k = V.kpi_overview.find((r) => r.app === "healthkart");
+      const acc = V.coder_accuracy.find((r) => r.split === "held_out" && r.theme === "all");
+      $("stat-n").textContent = `${fmt(c.share_pct, 1)}%`;
+      $("stat-t").innerHTML = `of HealthKart's 1 and 2 star reviews in the last 12 full months mention a late or failed delivery<small>${c.theme_reviews} of ${c.neg_reviews} App Store reviews, to ${monthName(lastFull, true)}</small>`;
+      $("headline").textContent = `Behind a ${fmt(k.store_rating, 2)}-star rating, late delivery is the complaint that keeps growing`;
+      $("flow-note").textContent = `Last 6 full months against the 6 before: delivery ${fmt(del.share_prior, 1)}% to ${fmt(del.share_recent, 1)}%, support ${fmt(sup.share_prior, 1)}% to ${fmt(sup.share_recent, 1)}% of negative reviews.`;
+      $("src-note").textContent = `Public App Store (India) reviews, the most recent the feed serves: ${V.kpi_overview.map((r) => `${fmt(r.reviews)} for ${APPNAME[r.app]}`).join(", ")}. Each 1 or 2 star review is coded into every theme its words match, so shares add to more than 100%. * marks a month still being scraped; the small number under each month is its count of negative reviews.`;
+      $("acc-note").textContent = `${acc.labelled} theme labels on 40 MuscleBlaze reviews, labelled by hand before the coder ran on them.`;
+      if (d.fetched_at) $("updated").textContent = `Data last updated ${new Date(d.fetched_at.slice(0, 10) + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`;
+      team();
+    }).catch(() => {
+      $("heat-rows").innerHTML = '<tr><td>Could not load the review data. Reload the page; if it keeps failing, run ./check.sh to rebuild data.json.</td></tr>';
+    });
+    render();
   </script>
   <script src="guide.js"></script>
   <script>
-    // Step-by-step guide ("Prototype page layout" item 8 in build_project.md): one step per tap of the main
-    // journey, then the view switch and "Check the numbers". See the top of guide.js for the step format.
+    // Step-by-step guide: the new flow, today's flow, the view switch, the team controls, then the sources.
     Guide.init({
-      reset: () => {},
-      steps: [],
+      reset: () => { showView("cust"); $("m-fix").checked = true; mode = "fix"; restart();
+        $("app").value = "healthkart"; $("period").value = "12"; $("measure").value = "share_pct"; $("aov").value = 2000; $("contacts").value = 3;
+        sel = null; picked = false; if (V) team(); },
+      steps: [
+        { el: "#complain", text: "Tap \"Raise a complaint\" in the phone", why: "With the fix, the app sees the promised date has passed and says so first.", done: () => mode === "fix" && stage !== "order" },
+        { el: "#refund", text: "Tap \"Cancel and refund now\"", why: "The customer gets a ticket number, a reply time and a refund date.", done: () => stage === "refunded" },
+        { el: "label[for=m-today]", text: "Now tap \"Today's app\" to compare", why: "The same late order in today's app.", done: () => mode === "today" },
+        { el: "#help", text: "Tap \"Need help\"", why: "Today the only route is the assistant.", done: () => mode === "today" && stage !== "order" },
+        { el: "#again", text: "Tap \"Ask again\"", why: "Same stock reply, and no complaint option: this is what 1 star reviews describe.", done: () => mode === "today" && stage === "stuck" },
+        { el: "#viewtoggle", text: "Flip this switch to the HealthKart team view", why: "Where the team sees how often each complaint comes up, month by month.", done: () => !$("team").hidden },
+        { el: "#heat-rows .cell[data-t]", text: "Tap any shaded cell", why: "The reviews behind that theme and month, in the customer's words.", done: () => picked },
+        { el: "#app", text: "Change \"App\" to MuscleBlaze or Nutrabay", why: "The same method on HealthKart's own brand app and on its closest competitor.", done: () => $("app").value !== "healthkart" },
+        { el: "#aov", text: "Drag the order value slider", why: "What the largest theme costs per 1,000 orders that go wrong, under your assumption.", done: () => +$("aov").value !== 2000 },
+        { el: ".verify", text: "Every number links to its SQL and CSV here", why: "That's the whole prototype. Tap \"Guide me\" any time to go again.", finish: true },
+      ],
     });
   </script>
 </body>

@@ -1,23 +1,33 @@
 {
-  "track": "REPLACE: product or data",
+  "track": "data",
   "teardown": "phone",
   "dataSource": {
-    "kind": "REPLACE: live, api, kaggle or synthetic",
-    "urls": [],
-    "why": ""
+    "kind": "live",
+    "urls": [
+      "https://itunes.apple.com/in/rss/customerreviews/page=1/id=995933852/sortby=mostrecent/json",
+      "https://itunes.apple.com/in/rss/customerreviews/page=1/id=6446626402/sortby=mostrecent/json",
+      "https://itunes.apple.com/in/rss/customerreviews/page=1/id=1583551779/sortby=mostrecent/json",
+      "https://itunes.apple.com/lookup?id=995933852,6446626402,1583551779&country=in"
+    ],
+    "why": "The most recent public India App Store reviews (rating, text, app version, date; no reviewer names) for HealthKart, MuscleBlaze and Nutrabay, from Apple's official RSS feed."
   },
-  "title": "REPLACE: the outcome, not the tool",
-  "summary": "REPLACE: 2–3 sentences: the problem, what was built, the headline result",
-  "pitch": "REPLACE: one or two lines for the LinkedIn message, 40 words max",
-  "headlineMetric": "REPLACE: the one number, e.g. median refund wait 3.1 → 1.4 days",
+  "title": "Late delivery is behind most of HealthKart's 1 and 2 star reviews, and its share is rising",
+  "summary": "HealthKart's App Store rating is 4.48, but 37.6% of its 500 most recent written reviews give 1 or 2 stars. I coded those reviews into five complaint themes in SQL and built a month-by-month scorecard. Over the last 12 full months, 58.9% of the negative reviews mention a late or failed delivery, and that share went from 55.3% to 62.9% in the last six months.",
+  "pitch": "I audited HealthKart's public app reviews by theme and month. 58.9% of 1 and 2 star reviews mention late delivery, ahead of support, fake products and refunds. A one-screen scorecard shows which fix to rank first.",
+  "headlineMetric": "58.9% of 1-2 star reviews mention late delivery (55.3% to 62.9% in 6 months)",
   "skills": [
     "SQL",
-    "Python"
+    "Python",
+    "Tableau",
+    "ML (review theme coding with accuracy check)",
+    "Customer empathy",
+    "Product thinking",
+    "Business analysis"
   ],
   "intro": {
-    "problem": "REPLACE: what is broken today, one sentence",
-    "evidence": "REPLACE: the public evidence, one sentence",
-    "solution": "REPLACE: what this prototype does, one sentence",
-    "tryFirst": "REPLACE: the first thing to click or change"
+    "problem": "A 4.2 to 4.5 star app rating hides what unhappy HealthKart customers actually complain about, so the team can't rank fixes.",
+    "evidence": "37.6% of HealthKart's 500 most recent App Store reviews give 1 or 2 stars, and Google Play reviewers describe late orders with \"no proper complaint option\".",
+    "solution": "Codes every public 1 and 2 star review into five themes and shows each theme's share by month, its trend, the worst month and the reviews behind it.",
+    "tryFirst": "Tap \"Raise a complaint\" in the phone, then flip to the HealthKart team view and tap a shaded cell."
   }
 }

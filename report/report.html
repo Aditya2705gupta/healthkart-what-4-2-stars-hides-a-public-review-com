@@ -4,26 +4,103 @@
   <meta charset="utf-8">
   <title>What 4.2 stars hides: a public review complaint audit by theme and month</title>
   <style>
-    @page { margin: 18mm; }
-    body { font: 11pt/1.5 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 22pt; margin: 0 0 4px; }
-    h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 24px 0 6px; }
+    @page { size: A4; margin: 18mm; }
+    body { font: 10.5pt/1.5 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
+    h1 { font: 600 20pt/1.2 Helvetica, Arial, sans-serif; margin: 0 0 6px; }
+    h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 22px 0 6px; }
     .sub, .note { font: 9pt Helvetica, Arial, sans-serif; color: #666; }
-    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; }
-    th, td { border-bottom: 1px solid #ddd; padding: 5px 8px; text-align: left; }
+    .box { font: 9.5pt/1.4 Helvetica, Arial, sans-serif; background: #eef7f7; border-left: 3px solid #007a7d; padding: 8px 12px; margin: 12px 0; }
+    table { border-collapse: collapse; width: 100%; font: 9pt Helvetica, Arial, sans-serif; margin: 8px 0; }
+    th, td { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; vertical-align: top; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     img { max-width: 100%; }
+    .page { page-break-before: always; }
+    blockquote { margin: 8px 0 8px 12px; font-style: italic; color: #444; }
+    ul, ol { padding-left: 20px; }
   </style>
 </head>
 <body>
-  <h1>What 4.2 stars hides: a public review complaint audit by theme and month</h1>
-  <p class="sub">An independent project on Healthkart by Aditya Gupta, NSUT. Synthetic data.</p>
-  <h2>Problem</h2><p>REPLACE: problem and public evidence.</p>
-  <h2>The customer</h2><p>REPLACE: who feels it, where in their journey, real quotes.</p>
-  <h2>Product thinking</h2><p>REPLACE: why this first, success and guardrail metrics, smallest version, trade-off.</p>
-  <h2>Approach</h2><p>REPLACE: data, SQL, model, prototype.</p>
-  <h2>Findings</h2><p>REPLACE: numbers from the code, with a table or chart.</p>
-  <h2>Recommendation</h2><p>REPLACE: what to change, who owns it, expected impact, how to test it.</p>
-  <h2>How I used AI</h2><p>REPLACE: what Claude generated, what was checked by hand, one correction.</p>
-  <p class="note">Not affiliated with or endorsed by Healthkart.</p>
+  <h1>Late delivery is behind most of HealthKart's 1 and 2 star reviews, and its share is rising</h1>
+  <p class="sub">A public review complaint audit by theme and month. An independent project on HealthKart by Aditya Gupta, B.Tech, NSUT, 26 Dec 2026. Live data: public App Store (India) reviews fetched 25 Dec 2026, no reviewer names. Not affiliated with HealthKart.</p>
+
+  <div class="box"><b>In one line:</b> over the last 12 full months (Dec 2025 to Nov 2026), 58.9% of HealthKart's 1 and 2 star App Store reviews (43 of 73) mention a late or failed delivery. Comparing the last 6 months with the 6 before, that share went from 55.3% to 62.9%, and "support unreachable" went from 39.5% to 45.7%. Refund and authenticity complaints fell. The data supports fixing delivery communication and the complaint path first.</div>
+
+  <h2>1. The question</h2>
+  <p>HealthKart's Android app holds about 4.2 stars from about 120K ratings (Google Play, per Muse's research of 22 Dec 2026). Its iOS app holds 4.48 from 25,280 ratings. Research on the reviews names four complaint themes: delivery failure, unreachable support, slow refunds, and fake or expired product. It doesn't say how large each one is, or which way each is moving. A product or customer experience manager deciding between delivery messaging, refunds and authenticity proof needs counts, not anecdotes. The question: <b>which complaint takes the largest share of negative reviews, and is it growing or shrinking?</b></p>
+  <p>One December 2026 review on Google Play:</p>
+  <blockquote>"I placed my order on 3rd December and paid the full amount in advance. The promised delivery date was 12th December, but my order was never delivered... there is no proper complaint option or customer support to resolve this issue."</blockquote>
+
+  <h2>2. The data</h2>
+  <ul>
+    <li><b>Live:</b> Apple's official RSS review feed (India store), the 500 most recent reviews per app: rating, text, app version and date. Reviewer names and titles are dropped. HealthKart: 500 reviews, 22 Feb 2025 to 18 Dec 2026. Also MuscleBlaze, HealthKart's own brand app (500), and Nutrabay, the closest competitor (166). Store ratings come from Apple's lookup API.</li>
+    <li><b>Why not Google Play:</b> Google's terms forbid automated access to Play store pages. Play figures are used only as scale anchors.</li>
+    <li><b>Hand labels:</b> 100 negative reviews coded by hand into the five themes. 60 are HealthKart reviews, read while the rules were written. 40 are MuscleBlaze reviews, held out and labelled before the coder ran.</li>
+    <li><b>Assumptions:</b> order value Rs 2,000 and 3 support contacts per issue, for the cost estimate only. Neither is a HealthKart figure.</li>
+  </ul>
+
+  <h2>3. The method</h2>
+  <ol>
+    <li><b>Coding.</b> One Postgres regex per theme in <code>data/theme_rules.csv</code>: delivery late or failed, refund or return, support unreachable, fake, expired or wrong product, and app, payment or checkout. SQL tags each review with every theme whose pattern matches (<code>text ~* pattern</code>). One review can carry several themes, so shares add to more than 100%.</li>
+    <li><b>Negative only.</b> Themes are counted inside 1 and 2 star reviews. Delivery words appear in 51.1% of 5 star reviews ("fast delivery"), so the coder finds topics, not sentiment.</li>
+    <li><b>Nine named SQL queries</b> on Neon Postgres: theme share by month (LAG, 3-month rolling window), rating by month (5 star count against the median month), theme by rating, last 6 full months against the 6 before (RANK), worst month per theme (ROW_NUMBER, at least 5 negative reviews), coder accuracy (GROUPING SETS), and cost per 1,000 problem orders. The month being scraped is never used for trends.</li>
+    <li><b>Tests</b> on three made-up review sets: a month with no refund complaints, a delivery jump in the last full month next to a half-scraped month, and multi-theme, untagged and positive reviews. All pass.</li>
+  </ol>
+
+  <h2 class="page">4. Findings</h2>
+  <img src="chart.png" alt="Bar chart: theme share of HealthKart 1 and 2 star reviews, last 6 full months against the 6 before. Delivery 62.9% from 55.3%, support 45.7% from 39.5%, fake or wrong product 28.6% from 36.8%, refund 17.1% from 28.9%, app 11.4% from 5.3%.">
+  <table>
+    <thead><tr><th>Theme (HealthKart, 1 and 2 stars)</th><th class="n">Last 12 months</th><th class="n">6 months before</th><th class="n">Last 6 months</th><th>Direction</th><th>Worst full month</th></tr></thead>
+    <tbody>
+      <tr><td>Delivery late or failed</td><td class="n">58.9%</td><td class="n">55.3%</td><td class="n">62.9%</td><td>Growing</td><td>Jul 2026, 7 of 7</td></tr>
+      <tr><td>Support unreachable</td><td class="n">42.5%</td><td class="n">39.5%</td><td class="n">45.7%</td><td>Growing</td><td>Jul 2026, 5 of 7</td></tr>
+      <tr><td>Fake, expired or wrong product</td><td class="n">32.9%</td><td class="n">36.8%</td><td class="n">28.6%</td><td>Shrinking</td><td>Jul 2026, 4 of 7</td></tr>
+      <tr><td>Refund or return</td><td class="n">23.3%</td><td class="n">28.9%</td><td class="n">17.1%</td><td>Shrinking</td><td>Apr 2026, 2 of 5</td></tr>
+      <tr><td>App, payment or checkout</td><td class="n">8.2%</td><td class="n">5.3%</td><td class="n">11.4%</td><td>Growing</td><td>Jun 2026, 3 of 6</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Base: 73 negative reviews in the last 12 full months (38 in the earlier half, 35 in the recent half). "Growing" means up 5 points or more. With fewer than 40 reviews per half, a 6 to 8 point move is within noise. The ranking is the stable result.</p>
+  <ol>
+    <li><b>Delivery leads by a wide margin.</b> 43 of 73 negative reviews mention it, and it ranked first in both halves of the year.</li>
+    <li><b>Late, and nobody to ask.</b> 25 of the 43 delivery reviews also mention support. Reviewers describe the chat assistant repeating "24 to 48 hours" and no call option.</li>
+    <li><b>Refunds and authenticity are not the first fix.</b> Both shares fell. The coder also over-counts authenticity (see section 6).</li>
+    <li><b>The rating hides a burst.</b> January 2026 had 79 five star reviews, 11.3 times the median month, and only 2.4% of that month's reviews were negative. By March the negative share was back to 58.8%. A rating-only view would have read January as a recovery.</li>
+    <li><b>The method carries across the cluster.</b> For MuscleBlaze, support unreachable is largest in the last 6 months (79.3% of 29 negative reviews, up from 42.3%). For Nutrabay, delivery leads at 73.9% of 23.</li>
+  </ol>
+
+  <h2 class="page">5. Recommendation</h2>
+  <table>
+    <thead><tr><th>Change</th><th>Owner</th><th>Expected impact (sample)</th><th>How to test</th></tr></thead>
+    <tbody>
+      <tr><td>When the promised date passes, the order screen shows the delay, with "Raise a complaint" (ticket number, reply time) and "Cancel and refund now"</td><td>Product manager, post-order experience</td><td>Targets the theme in 58.9% of negative reviews, and the 25 of 43 where support also failed</td><td>A/B on prepaid orders past their promised date. Metric: share followed by a 1 or 2 star review. Guardrail: cancellation rate</td></tr>
+      <tr><td>Run this scorecard monthly next to the rating</td><td>Customer experience lead</td><td>A month like July 2026 (7 of 7 negative reviews on delivery) gets seen at the next monthly review</td><td>Two months in shadow mode. Do flagged months match support ticket spikes?</td></tr>
+      <tr><td>Hold authenticity proof work until the coder's "fake" rule is fixed and the themes are re-ranked</td><td>Analyst owning the audit</td><td>Avoids acting on an over-counted theme</td><td>New hand-labelled set. Ship the rule change only if authenticity precision passes 80%</td></tr>
+      <tr><td>Try a language model coder</td><td>Data team</td><td>Better recall on Hinglish and indirect wording</td><td>Must beat 86.6% precision and 90.6% recall on the held-out labels</td></tr>
+    </tbody>
+  </table>
+  <p><b>What the largest theme could cost.</b> Take 1,000 orders that go wrong, split like the negative reviews. 589 involve delivery. At 3 contacts per issue, that is 1,767 support contacts. 9 of the 43 delivery reviews also ask for a refund, so at a Rs 2,000 order value about Rs 2.47 lakh is held in refunds. The prototype lets the reader change both assumptions. This is a sizing aid, not a forecast.</p>
+  <p><b>Success metric:</b> delivery share of 1 and 2 star reviews by month, read with the store rating. <b>Guardrail:</b> the count of negative reviews per month. A smaller share means nothing if the count rises.</p>
+  <img src="prototype.png" alt="The prototype's customer view: the stage band with the headline number and Today/Fix flowchart, and a phone showing a late HealthKart order" style="border:1px solid #ddd;margin-top:8px">
+  <p class="note">The prototype. Customer view: a late order today against the fix. Team view: the theme by month grid, the reviews behind each cell, the cost sliders and the coder's accuracy.</p>
+
+  <h2 class="page">6. Limitations</h2>
+  <table>
+    <thead><tr><th>Coder accuracy, 40 held-out MuscleBlaze reviews</th><th class="n">Hand-labelled</th><th class="n">Precision</th><th class="n">Recall</th></tr></thead>
+    <tbody>
+      <tr><td>Delivery late or failed</td><td class="n">24</td><td class="n">95.8%</td><td class="n">95.8%</td></tr>
+      <tr><td>Refund or return</td><td class="n">6</td><td class="n">75.0%</td><td class="n">100%</td></tr>
+      <tr><td>Support unreachable</td><td class="n">29</td><td class="n">96.3%</td><td class="n">89.7%</td></tr>
+      <tr><td>Fake, expired or wrong product</td><td class="n">5</td><td class="n">37.5%</td><td class="n">60.0%</td></tr>
+      <tr><td>App, payment or checkout</td><td class="n">0</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td><b>All themes</b></td><td class="n">64</td><td class="n">86.6%</td><td class="n">90.6%</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Only the 500 most recent reviews per app.</b> For HealthKart this reaches back to Feb 2025, and months hold 2 to 23 negative reviews. Read single months with care.</li>
+    <li><b>iOS is the smaller base.</b> About 120K Play ratings against 25,280 on the App Store. Android reviews may rank the themes differently.</li>
+    <li><b>Reviews over-represent unhappy customers.</b> The audit ranks themes against each other. It doesn't measure how many orders fail.</li>
+    <li><b>The coder is rules, not understanding.</b> It over-counts authenticity ("fake delivery timelines", "fake service"), misses some Hinglish, and one person labelled the check set. The 60 HealthKart labels were read while the rules were written, so their 88.3% precision is optimistic. The held-out figures above are the ones to quote.</li>
+    <li><b>The cost figures rest on assumptions:</b> order value, contacts per issue, and reviewers' complaints mirroring problem orders.</li>
+  </ul>
+  <p class="note">Sources: Muse's research on HealthKart (22 Dec 2026), citing Google Play, AppBrain and Quash. App Store data via itunes.apple.com RSS and lookup. Code, SQL and data: the project repository.</p>
 </body>
 </html>

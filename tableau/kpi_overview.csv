@@ -1,0 +1,4 @@
+app,name,store_rating,store_ratings,reviews,first_review,last_review,sample_avg_rating,negative_reviews,negative_pct,coded_pct,fetched_at
+healthkart,HealthKart,4.48,25280,500,2025-02-22,2026-12-18,3.41,188,37.6,85.1,2026-12-25T23:31:28+00:00
+muscleblaze,MuscleBlaze,4.44,5059,500,2025-03-13,2026-12-21,3.99,114,22.8,89.5,2026-12-25T23:31:28+00:00
+nutrabay,Nutrabay: Shop Supplements,4.8,6259,166,2021-12-25,2026-12-16,2.79,90,54.2,85.6,2026-12-25T23:31:28+00:00

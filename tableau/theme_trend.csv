@@ -1,0 +1,16 @@
+app,theme,label,sort,neg_recent,neg_prior,hit_recent,hit_prior,share_recent,share_prior,change_pp,rank_recent,direction
+healthkart,delivery,Delivery late or failed,1,35,38,22,21,62.9,55.3,7.6,1,growing
+healthkart,support,Support unreachable,3,35,38,16,15,45.7,39.5,6.2,2,growing
+healthkart,authenticity,"Fake, expired or wrong product",4,35,38,10,14,28.6,36.8,-8.2,3,shrinking
+healthkart,refund,Refund or return,2,35,38,6,11,17.1,28.9,-11.8,4,shrinking
+healthkart,app,"App, payment or checkout",5,35,38,4,2,11.4,5.3,6.1,5,growing
+muscleblaze,support,Support unreachable,3,29,26,23,11,79.3,42.3,37.0,1,growing
+muscleblaze,delivery,Delivery late or failed,1,29,26,14,12,48.3,46.2,2.1,2,flat
+muscleblaze,authenticity,"Fake, expired or wrong product",4,29,26,8,9,27.6,34.6,-7.0,3,shrinking
+muscleblaze,refund,Refund or return,2,29,26,7,3,24.1,11.5,12.6,4,growing
+muscleblaze,app,"App, payment or checkout",5,29,26,1,2,3.4,7.7,-4.3,5,flat
+nutrabay,delivery,Delivery late or failed,1,23,5,17,5,73.9,100.0,-26.1,1,shrinking
+nutrabay,support,Support unreachable,3,23,5,13,4,56.5,80.0,-23.5,2,shrinking
+nutrabay,refund,Refund or return,2,23,5,7,1,30.4,20.0,10.4,3,growing
+nutrabay,authenticity,"Fake, expired or wrong product",4,23,5,7,1,30.4,20.0,10.4,3,growing
+nutrabay,app,"App, payment or checkout",5,23,5,1,0,4.3,0.0,4.3,5,flat
