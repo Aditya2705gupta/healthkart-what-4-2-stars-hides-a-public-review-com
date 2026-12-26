@@ -3,7 +3,7 @@
 An independent project on **HealthKart**, built with public information by Aditya Gupta, B.Tech, NSUT.
 It is not affiliated with or endorsed by HealthKart.
 
-**Live prototype:** {{LIVE_URL}}  ·  **Report:** [report/report.pdf](report/report.pdf)
+**Live prototype:** https://healthkart-what-4-2-stars-hides-a-p.vercel.app  ·  **Report:** [report/report.pdf](report/report.pdf)
 
 > Live data: public App Store (India) reviews, fetched 25 Dec 2026 through Apple's RSS feed, with no reviewer names.
 > The theme coding is mine (regex rules, checked against 100 hand-labelled reviews). The cost figures use two
